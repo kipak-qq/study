@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학부 수업 · 스터디 기록</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="home-link" href="./index.html">스터디 기록</a>
+      <nav aria-label="상단 메뉴">
+        <a href="./index.html">홈</a>
+        <a href="./courses.html" aria-current="page">학부 수업</a>
+        <a href="./books.html">책 스터디</a>
+        <a href="./papers.html">논문 스터디</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="학부-수업" aria-labelledby="courses-heading">
+      <h1 id="courses-heading">학부 수업</h1>
+      <div class="accordions courses">
+        <details id="2025년-1학기">
+          <summary>2025년 1학기</summary>
+          <ul>
+            <li>일반물리학1</li>
+            <li>양자정보공학입문1</li>
+            <li>미분적분학1</li>
+            <li>일반물리학실험1</li>
+          </ul>
+        </details>
+        <details id="2025년-여름학기">
+          <summary>2025년 여름학기</summary>
+          <ul>
+            <li>선형대수학</li>
+          </ul>
+        </details>
+        <details id="2025년-2학기">
+          <summary>2025년 2학기</summary>
+          <ul>
+            <li>공학컴퓨터프로그래밍</li>
+            <li>양자정보공학입문2</li>
+            <li>미분적분학2</li>
+            <li>일반물리학2</li>
+            <li>일반물리학실험2</li>
+            <li>확률및통계</li>
+          </ul>
+        </details>
+        <details id="2026년-1학기">
+          <summary>2026년 1학기</summary>
+          <ul>
+            <li>고전물리학</li>
+            <li>컴퓨터구조개론</li>
+            <li>회로이론</li>
+            <li>공학기초수학1</li>
+            <li>이산수학</li>
+          </ul>
+        </details>
+        <details id="2026년-2학기">
+          <summary>2026년 2학기</summary>
+          <ul>
+            <li>문제해결과 알고리즘</li>
+            <li>현대물리학</li>
+            <li>수리물리학2</li>
+            <li>기초설계</li>
+            <li>기초회로실험</li>
+            <li>양자정보이론개론 (학석연계)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script>
+    function openLinkedSemester() {
+      const semester = document.querySelector(".courses details:target");
+      if (semester) semester.open = true;
+    }
+    openLinkedSemester();
+    window.addEventListener("hashchange", openLinkedSemester);
+  </script>
+</body>
+</html>
