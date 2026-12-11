@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="양자정보공학을 공부하며 정리한 학부 수업, 책, 논문과 공부 소식.">
+  <title>스터디 기록</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --ink: #202b27;
+      --muted: #52605a;
+      --line: #d9ded7;
+      --green: #24534a;
+      --forest: #173a32;
+      --highlight: #d7eadc;
+      --serif: Georgia, "Noto Serif KR", "Batang", serif;
+      --sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:hover { color: var(--green); }
+    :focus-visible { outline: 2px solid #376f60; outline-offset: 4px; }
+    .wrap { width: min(70rem, 100% - 3rem); margin-inline: auto; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem 1.5rem;
+      min-height: 4.5rem;
+      padding-block: .7rem;
+    }
+    .site-header a { text-decoration: none; }
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-weight: 800;
+    }
+    .home-link::before {
+      content: "";
+      width: .7rem;
+      height: .7rem;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; }
+    nav a { color: var(--muted); font-size: .89rem; font-weight: 650; }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: clamp(1.75rem, 5vw, 5rem);
+      padding: clamp(2rem, 5.5vw, 4.75rem);
+      border-radius: 1rem;
+      background: linear-gradient(126deg, #13312c, #245044);
+      color: var(--white);
+    }
+    h1, h2, h3, p { margin-block: 0; }
+    h1, .section-heading, .news h2 { font-family: var(--serif); }
+    h1 {
+      font-size: clamp(2.45rem, 6vw, 4.6rem);
+      line-height: 1.16;
+      letter-spacing: -.07em;
+    }
+    .intro {
+      max-width: 27rem;
+      margin-top: 1.1rem;
+      color: #dfebe4;
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      word-break: keep-all;
+    }
+    .news {
+      padding: 1.35rem 1.5rem;
+      border: 1px solid #a0d0b85c;
+      border-radius: .7rem;
+      background: #ffffff0b;
+    }
+    .news h2 { font-size: 1.35rem; }
+    .news ul {
+      margin: .75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .news li { padding: .8rem 0 .1rem; border-top: 1px solid #a0d0b84d; }
+    .news time {
+      display: block;
+      color: var(--highlight);
+      font-size: .79rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .news p { margin-top: .25rem; }
+    .collection { margin-top: clamp(2.6rem, 6vw, 4.25rem); }
+    .section-heading {
+      margin-bottom: 1.15rem;
+      font-size: clamp(1.75rem, 4.4vw, 2.35rem);
+      line-height: 1.3;
+      letter-spacing: -.055em;
+    }
+    .accordions { display: grid; gap: .55rem; }
+    details {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: var(--white);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: .82rem;
+      padding: .9rem 1.2rem;
+      border-radius: .5rem;
+      color: var(--forest);
+      cursor: pointer;
+      font-weight: 750;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "";
+      flex: 0 0 .46rem;
+      height: .46rem;
+      margin-right: .12rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+    }
+    summary:hover, details[open] > summary { background: #eef4ef; }
+    details[open] > summary::before { transform: rotate(45deg); }
+    .courses ul {
+      margin: 0;
+      padding: .85rem 1.3rem 1rem 2.9rem;
+    }
+    .courses li + li { margin-top: .28rem; }
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+    }
+    .book {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--white);
+    }
+    .book-cover {
+      display: grid;
+      place-items: center;
+      min-height: 11rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+      background: #e9ede6;
+    }
+    .book img {
+      display: block;
+      width: 7.75rem;
+      height: 9rem;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 5px #172b2929);
+    }
+    .book-body { padding: 1rem; }
+    .book h3, .paper h3 {
+      font-size: 1.02rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .book h3 a, .paper h3 a { text-decoration-color: #9ba9a1; }
+    .authors, .imprint {
+      margin-top: .4rem;
+      color: var(--muted);
+      font-size: .88rem;
+      overflow-wrap: anywhere;
+    }
+    .imprint { font-size: .82rem; }
+    .paper { padding: .95rem 1.25rem .95rem 2.48rem; }
+    .paper-list .paper + .paper { border-top: 1px solid var(--line); }
+    footer {
+      margin-top: 3.5rem;
+      padding: 1.1rem 0 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    @media (max-width: 44rem) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 32rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .site-header { align-items: flex-start; flex-direction: column; }
+      nav { gap: .35rem .8rem; }
+      .hero { padding: 1.6rem; }
+      .news { padding: .9rem 1rem; }
+      .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+      .book-cover { min-height: 8.5rem; padding: .6rem; }
+      .book img { width: 100%; height: 7.25rem; }
+      .book-body { padding: .75rem; }
+      .paper { padding-inline: 1.2rem; }
+    }
+    @media (max-width: 22rem) {
+      .books { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header wrap">
+    <a class="home-link" href="#top">스터디 기록</a>
+    <nav aria-label="목차">
+      <a href="#소식">소식</a>
+      <a href="#학부-수업">학부 수업</a>
+      <a href="#책-스터디">책 스터디</a>
+      <a href="#논문-스터디">논문 스터디</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>스터디 기록</h1>
+        <p class="intro">양자정보공학을 공부하며 수강한 과목과 관심 있는 책, 논문을 정리하는 공간입니다.</p>
+      </div>
+      <section id="소식" class="news" aria-labelledby="news-heading">
+        <h2 id="news-heading">공부 소식</h2>
+        <ul>
+          <li>
+            <time datetime="2026-12-12">2026.12.12</time>
+            <p>학기별 수업과 책·논문 목록을 정리했어요.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="학부-수업" class="collection" aria-labelledby="courses-heading">
+      <h2 id="courses-heading" class="section-heading">학부 수업</h2>
+      <div class="accordions courses">
+        <details id="2025년-1학기">
+          <summary>2025년 1학기</summary>
+          <ul>
+            <li>일반물리학1</li>
+            <li>양자정보공학입문1</li>
+            <li>미분적분학1</li>
+            <li>일반물리학실험1</li>
+          </ul>
+        </details>
+        <details id="2025년-여름학기">
+          <summary>2025년 여름학기</summary>
+          <ul>
+            <li>선형대수학</li>
+          </ul>
+        </details>
+        <details id="2025년-2학기">
+          <summary>2025년 2학기</summary>
+          <ul>
+            <li>공학컴퓨터프로그래밍</li>
+            <li>양자정보공학입문2</li>
+            <li>미분적분학2</li>
+            <li>일반물리학2</li>
+            <li>일반물리학실험2</li>
+            <li>확률및통계</li>
+          </ul>
+        </details>
+        <details id="2026년-1학기">
+          <summary>2026년 1학기</summary>
+          <ul>
+            <li>고전물리학</li>
+            <li>컴퓨터구조개론</li>
+            <li>회로이론</li>
+            <li>공학기초수학1</li>
+            <li>이산수학</li>
+          </ul>
+        </details>
+        <details id="2026년-2학기">
+          <summary>2026년 2학기</summary>
+          <ul>
+            <li>문제해결과 알고리즘</li>
+            <li>현대물리학</li>
+            <li>수리물리학2</li>
+            <li>기초설계</li>
+            <li>기초회로실험</li>
+            <li>양자정보이론개론 (학석연계)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="책-스터디" class="collection" aria-labelledby="books-heading">
+      <h2 id="books-heading" class="section-heading">책 스터디</h2>
+      <div class="books">
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://image.yes24.com/goods/113451876/XL" alt="양자계산과 양자정보 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://acornpub.co.kr/product/양자계산과-양자정보/5867/">양자계산과 양자정보</a></h3>
+            <p class="authors">Michael A. Nielsen, Isaac L. Chuang</p>
+            <p class="imprint">이승준 옮김 · 에이콘출판 · 2022</p>
+          </div>
+        </article>
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://image.aladin.co.kr/product/5972/77/cover500/8952117441_1.jpg" alt="선형대수와 군 개정판 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://un.snupress.com/book/category?goodsidx=290&amp;md=view">선형대수와 군</a></h3>
+            <p class="authors">이인석</p>
+            <p class="imprint">서울대학교출판문화원 · 개정판</p>
+          </div>
+        </article>
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://www.mathworks.com/academia/books/contemporary-linear-algebra-anton/_jcr_content/cover.adapt.full.medium.gif/1469941064255.gif" alt="Contemporary Linear Algebra 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://researchdiscovery.drexel.edu/esploro/outputs/book/Contemporary-linear-algebra/991021862303704721">Contemporary Linear Algebra</a></h3>
+            <p class="authors">Howard Anton, Robert C. Busby</p>
+            <p class="imprint">Wiley · 2003</p>
+          </div>
+        </article>
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://assets.cambridge.org/97811071/89638/cover/9781107189638.jpg" alt="Introduction to Quantum Mechanics 3판 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://www.cambridge.org/highereducation/books/introduction-to-quantum-mechanics/990799CA07A83FC5312402AF6860311E">Introduction to Quantum Mechanics</a></h3>
+            <p class="authors">David J. Griffiths, Darrell F. Schroeter</p>
+            <p class="imprint">Cambridge University Press · 3판 · 2018</p>
+          </div>
+        </article>
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://assets.cambridge.org/97810093/97759/cover/9781009397759.jpg" alt="Introduction to Electrodynamics 5판 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/FD23E188E2BDCDB40199CFE3386EC08F">Introduction to Electrodynamics</a></h3>
+            <p class="authors">David J. Griffiths</p>
+            <p class="imprint">Cambridge University Press · 5판 · 2023</p>
+          </div>
+        </article>
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://smajidy.github.io/images/Cover.png" alt="Building Quantum Computers 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://doi.org/10.1017/9781009417020">Building Quantum Computers: A Practical Introduction</a></h3>
+            <p class="authors">Shayan Majidy, Christopher Wilson, Raymond Laflamme</p>
+            <p class="imprint">Cambridge University Press · 2024</p>
+          </div>
+        </article>
+        <article class="book">
+          <div class="book-cover">
+            <img src="https://i5.walmartimages.com/seo/Quantum-Information-Science-Hardcover-9780198787488_dbf64e0d-7d35-466e-a81f-1c97065662a1.af18f343284f1672ce0bfae870684064.jpeg" alt="Quantum Information Science 표지" loading="lazy">
+          </div>
+          <div class="book-body">
+            <h3><a href="https://academic.oup.com/book/51893">Quantum Information Science</a></h3>
+            <p class="authors">Riccardo Manenti, Mario Motta</p>
+            <p class="imprint">Oxford University Press · 2023</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="논문-스터디" class="collection" aria-labelledby="papers-heading">
+      <h2 id="papers-heading" class="section-heading">논문 스터디</h2>
+      <div class="accordions">
+        <details>
+          <summary>양자 오류 정정 기초</summary>
+          <div class="paper-list">
+            <article class="paper">
+              <h3><a href="https://doi.org/10.1080/00107514.2019.1667078">Quantum error correction: an introductory guide</a></h3>
+              <p class="authors">Joschka Roffe</p>
+              <p class="imprint"><cite>Contemporary Physics</cite> 60(3), 226–245 (2019)</p>
+            </article>
+          </div>
+        </details>
+        <details>
+          <summary>표면 코드와 격자 수술</summary>
+          <div class="paper-list">
+            <article class="paper">
+              <h3><a href="https://doi.org/10.1103/PhysRevA.86.032324">Surface codes: Towards practical large-scale quantum computation</a></h3>
+              <p class="authors">Austin G. Fowler, Matteo Mariantoni, John M. Martinis, Andrew N. Cleland</p>
+              <p class="imprint"><cite>Physical Review A</cite> 86, 032324 (2012)</p>
+            </article>
+            <article class="paper">
+              <h3><a href="https://doi.org/10.1088/1367-2630/14/12/123011">Surface code quantum computing by lattice surgery</a></h3>
+              <p class="authors">Dominic Horsman, Austin G. Fowler, Simon Devitt, Rodney Van Meter</p>
+              <p class="imprint"><cite>New Journal of Physics</cite> 14, 123011 (2012)</p>
+            </article>
+          </div>
+        </details>
+        <details>
+          <summary>이온 트랩 아키텍처와 오류 정정</summary>
+          <div class="paper-list">
+            <article class="paper">
+              <h3><a href="https://doi.org/10.1038/nature00784">Architecture for a large-scale ion-trap quantum computer</a></h3>
+              <p class="authors">D. Kielpinski, C. Monroe, D. J. Wineland</p>
+              <p class="imprint"><cite>Nature</cite> 417, 709–711 (2002)</p>
+            </article>
+            <article class="paper">
+              <h3><a href="https://doi.org/10.1145/3779212.3790128">Architecting Scalable Trapped Ion Quantum Computers using Surface Codes</a></h3>
+              <p class="authors">Scott Jones, Prakash Murali</p>
+              <p class="imprint"><cite>ACM ASPLOS 2026</cite> · 학회 논문</p>
+            </article>
+            <article class="paper">
+              <h3><a href="https://arxiv.org/abs/2605.28536">Trapped-Ion Multiqubit Gates are Compatible with Scalable Quantum Error Correction</a></h3>
+              <p class="authors">Ori Grossman, Yotam Kadish, Snir Gazit, Amit Ben-Kish, Roee Ozeri, Yotam Shapira</p>
+              <p class="imprint">arXiv:2605.28536 · 프리프린트 (2026)</p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="#top">맨 위로 ↑</a>
+  </footer>
+</body>
+</html>
