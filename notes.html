@@ -120,30 +120,227 @@
       <h1>양자정보공학입문2</h1>
       <div class="note-content">
         <h2>배운 내용</h2>
-        <ul class="course-topics">
+        <ul class="course-topics" role="list">
           <li>
-            <strong>고전 논리와 가역 계산</strong> · 불 대수, NAND의 범용성, 토폴리와 프레드킨 게이트
-            <p>불 대수로 논리 회로를 표현하고, NAND만으로 다른 논리 게이트를 구성했다. 토폴리와 프레드킨 게이트를 예로 들어 출력에서 입력을 복원할 수 있는 가역 계산을 배웠다.</p>
+            <h3>고전 논리와 가역 계산</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>불 대수</dt>
+                <dd>
+                  <p>비트 연산을 AND, OR, NOT으로 표현하고 진리표를 이용해 회로의 출력을 확인했다. 드모르간 법칙으로 부정이 걸린 연산을 바꾸면서 서로 다른 회로가 같은 함수를 계산하는 경우를 다뤘다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x000AC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02227;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x000AC;</mi><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02228;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x000AC;</mi><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\neg(a\land b)=(\neg a)\lor(\neg b)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>NAND의 범용성</dt>
+                <dd>
+                  <p>NAND는 AND의 결과를 뒤집는 게이트다. 두 입력에 같은 비트를 주면 NOT을 만들 수 있고, NAND로 표현한 NOT을 다른 NAND와 조합해 AND와 OR까지 구성했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo lspace="0.22em" rspace="0.22em"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">D</mi></mrow></mrow></mo><mi>b</mi><mo>&#x0003D;</mo><mi>&#x000AC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02227;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">a\mathbin{\mathrm{NAND}}b=\neg(a\land b)</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x000AC;</mi><mi>a</mi><mo>&#x0003D;</mo><mi>a</mi><mo lspace="0.22em" rspace="0.22em"><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">D</mi></mrow></mrow></mo><mi>a</mi></mrow><annotation encoding="application/x-tex">\neg a=a\mathbin{\mathrm{NAND}}a</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>토폴리와 프레드킨 게이트</dt>
+                <dd>
+                  <p>토폴리 게이트는 두 제어 비트가 모두 1일 때 표적 비트를 반전하고, 프레드킨 게이트는 제어 비트가 1일 때 두 표적 비트를 교환한다. 어느 게이트든 같은 연산을 다시 적용하면 원래 입력으로 돌아오는 것을 확인했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mover><mstyle scriptlevel="0"><mo>&#x21A6;</mo></mstyle><mpadded width="+0.833em" lspace="0.556em" voffset="-.2em" height="-.2em"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi></mrow></mrow><mspace depth=".25em" /></mpadded></mover><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi><mo>&#x02295;</mo><mi>a</mi><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">(a,b,c)\xmapsto{\mathrm{Toffoli}}(a,b,c\oplus ab)</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mover><mstyle scriptlevel="0"><mo>&#x21A6;</mo></mstyle><mpadded width="+0.833em" lspace="0.556em" voffset="-.2em" height="-.2em"><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow><mspace depth=".25em" /></mpadded></mover><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">(1,b,c)\xmapsto{\mathrm{Fredkin}}(1,c,b)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>양자 게이트</strong> · 파울리·하다마드·CNOT, 블로흐 구의 회전, 범용 양자 게이트와 복제 불가 정리
-            <p>파울리·하다마드 게이트를 블로흐 구의 회전과 연결하고, CNOT이 두 큐비트에 어떻게 작용하는지 비교했다. 범용 게이트 집합으로 회로를 구성하는 원리와 임의의 양자 상태를 복제할 수 없다는 정리를 다뤘다.</p>
+            <h3>양자 게이트</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>파울리·하다마드·CNOT</dt>
+                <dd>
+                  <p>파울리 X는 계산 기저의 두 상태를 교환하고 Z는 1 상태의 위상 부호를 뒤집으며, 하다마드는 계산 기저를 플러스·마이너스 기저로 바꾼다. CNOT은 제어 큐비트 값이 1인 성분의 표적 큐비트만 반전시킨다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>b</mi><mo>&#x02295;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">X\lvert b\rangle=\lvert b\oplus1\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo>&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>b</mi></msup><mo>&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">Z\lvert b\rangle=(-1)^b\lvert b\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">H\lvert0\rangle=\lvert+\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0007C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x02295;</mo><mi>b</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\mathrm{CNOT}\lvert a,b\rangle=\lvert a,a\oplus b\rangle</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>블로흐 구의 회전</dt>
+                <dd>
+                  <p>단일 큐비트 게이트의 작용을 블로흐 구 위의 회전으로 해석했다. 파울리 연산이 대응하는 축을 중심으로 상태를 반 바퀴 돌리는 것과, 회전의 전체 위상이 측정 확률에 영향을 주지 않는 것을 연결했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>i</mi><mi>&#x003B8;</mi><msub><mi>&#x003C3;</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>R</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>i</mi><msub><mi>&#x003C3;</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">R_j(\theta)=e^{-i\theta\sigma_j/2},\qquad R_j(\pi)=-i\sigma_j</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>범용 양자 게이트와 복제 불가 정리</dt>
+                <dd>
+                  <p>범용 게이트 집합을 조합하면 원하는 양자 회로를 구성하거나 목표 연산에 임의로 가깝게 근사할 수 있다. 한편 미지의 두 상태를 모두 복제하려는 유니터리 연산은 입력과 출력의 내적을 같게 유지해야 하므로, 서로 겹치는 일반적인 상태에 대해서는 성립할 수 없다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo>&#x02223;</mo><mi>&#x003D5;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo>&#x02223;</mo><mi>&#x003D5;</mi><mi>&#x027E9;</mi><msup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\langle\psi\mid\phi\rangle=\bigl(\langle\psi\mid\phi\rangle\bigr)^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>양자 회로의 응용</strong> · 벨 상태 생성, 초고밀도 부호화, 양자 텔레포테이션, 3큐비트 비트 반전 오류 정정
-            <p>벨 상태를 만드는 회로를 따라가며 얽힘이 초고밀도 부호화와 양자 텔레포테이션에 어떻게 쓰이는지 살펴봤다. 3큐비트 반복 코드에서는 큐비트 쌍을 비교해 한 곳에서 일어난 비트 반전의 위치를 찾았다.</p>
+            <h3>양자 회로의 응용</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>벨 상태 생성</dt>
+                <dd>
+                  <p>두 큐비트를 모두 0으로 준비하고 첫 큐비트에 하다마드를 적용해 두 성분의 중첩을 만들었다. 이어서 첫 큐비트를 제어로 CNOT을 걸어 00과 11이 함께 나타나는 얽힌 벨 상태를 얻었다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02297;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mo>&#x0007C;</mo><mn>11</mn><mi>&#x027E9;</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{CNOT}(H\otimes I)\lvert00\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>초고밀도 부호화</dt>
+                <dd>
+                  <p>벨 쌍을 미리 공유한 뒤, 송신자가 자기 큐비트에 네 파울리 연산 중 하나를 골라 두 고전 비트를 기록한다. 수신자는 전달받은 큐비트와 자기 큐비트를 함께 벨 기저로 측정해 어느 연산이 적용됐는지 구별한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><msub><mi>&#x003B2;</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mi>a</mi></msup><msup><mi>Z</mi><mi>b</mi></msup><mo>&#x02297;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0007C;</mo><msup><mi>&#x003A6;</mi><mo>&#x0002B;</mo></msup><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\lvert\beta_{ab}\rangle=(X^a Z^b\otimes I)\lvert\Phi^+\rangle</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>양자 텔레포테이션</dt>
+                <dd>
+                  <p>송신자가 전달할 큐비트와 공유 벨 쌍의 한쪽을 함께 측정하면 가능한 결과가 네 가지 나온다. 측정 결과 두 비트를 받은 수신자는 자기 큐비트에 해당하는 파울리 보정을 적용해 원래 상태를 복원한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><msub><mi>&#x003C8;</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><msup><mi>X</mi><mi>b</mi></msup><msup><mi>Z</mi><mi>a</mi></msup><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>U</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msup><mi>Z</mi><mi>a</mi></msup><msup><mi>X</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">\lvert\psi_{ab}\rangle=X^b Z^a\lvert\psi\rangle,\qquad U_{\mathrm{corr}}=Z^a X^b</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>3큐비트 비트 반전 오류 정정</dt>
+                <dd>
+                  <p>논리 상태의 0과 1을 각각 000과 111로 부호화한다. 두 쌍의 패리티를 비교하면 어떤 한 큐비트가 뒤집혔는지 알아낼 수 있어, 논리 상태의 두 진폭을 직접 측정하지 않고 오류를 고쳤다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x003B1;</mi><mo>&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo>&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi><mi>&#x027FC;</mi><mi>&#x003B1;</mi><mo>&#x0007C;</mo><mn>000</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo>&#x0007C;</mo><mn>111</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\alpha\lvert0\rangle+\beta\lvert1\rangle\longmapsto\alpha\lvert000\rangle+\beta\lvert111\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mn>1</mn></msub><msub><mi>Z</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>Z</mi><mn>2</mn></msub><msub><mi>Z</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Z_1Z_2,\qquad Z_2Z_3</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>양자 알고리즘</strong> · 도이치와 도이치–조사 알고리즘, 위상 킥백
-            <p>도이치와 도이치–조사 회로를 따라가며 주어진 함수가 상수인지 균형인지 판별했다. 위상 킥백이 함수값을 위상에 기록하고, 그 차이가 간섭을 통해 측정 결과에 나타나는 과정을 공부했다.</p>
+            <h3>양자 알고리즘</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>도이치와 도이치–조사 알고리즘</dt>
+                <dd>
+                  <p>함수의 출력이 모두 같은 상수 함수인지, 0과 1이 같은 횟수로 나오는 균형 함수인지 구별했다. 오라클을 한 번 적용하고 하다마드로 간섭시키면 상수 함수에서는 모든 입력 큐비트가 0으로 측정되고, 균형 함수에서는 그 결과의 진폭이 0이 된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x027E8;</mi><msup><mn>0</mn><mi>n</mi></msup><mo>&#x02223;</mo><msub><mi>&#x003C8;</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>x</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x0007D;</mo><mi>n</mi></msup></mrow></munder><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\langle 0^n\mid\psi_{\mathrm{out}}\rangle=\frac{1}{2^n}\sum_{x\in\{0,1\}^n}(-1)^{f(x)}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>위상 킥백</dt>
+                <dd>
+                  <p>오라클의 표적 큐비트를 마이너스 상태로 두면 함수값을 더하는 연산이 입력 성분의 부호를 바꾼다. 표적 상태는 그대로 남고, 입력 레지스터의 상대위상에 함수 정보가 기록돼 다음 간섭 단계에 쓰인다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>f</mi></msub><mo>&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mo>&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo>&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mo>&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">U_f\lvert x\rangle\lvert-\rangle=(-1)^{f(x)}\lvert x\rangle\lvert-\rangle</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>확률</strong> · 조건부확률, 이산·연속 확률변수, 포아송·지수분포, 기댓값과 분산
-            <p>조건부확률과 독립을 다루고, 이산·연속 확률변수를 각각 확률질량함수와 확률밀도함수로 표현했다. 포아송분포와 지수분포를 예로 들어 사건의 발생 횟수와 대기 시간을 모델링하고 기댓값과 분산을 구했다.</p>
+            <h3>확률</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>조건부확률</dt>
+                <dd>
+                  <p>사건 B가 일어났다는 조건 아래에서는 B에 속하는 경우만 남겨 확률을 다시 계산했다. 사건이 독립이면 B를 알게 된 뒤에도 A의 확률이 원래와 같다는 성질을 이용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02223;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)&gt;0</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>이산·연속 확률변수</dt>
+                <dd>
+                  <p>이산 확률변수에서는 확률질량함수로 개별 값의 확률을 구하고, 연속 확률변수에서는 구간에 걸쳐 확률밀도함수를 적분했다. 누적분포함수를 사용하면 두 경우 모두 주어진 값 이하가 나올 확률을 같은 방식으로 표현할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02264;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">F_X(x)=P(X\le x)</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0003C;</mo><mi>X</mi><mo>&#x02264;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">P(a&lt;X\le b)=F_X(b)-F_X(a)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>포아송·지수분포</dt>
+                <dd>
+                  <p>일정한 발생률을 갖는 과정에서는 일정 시간 동안 일어난 사건의 횟수를 포아송분포로 나타냈다. 첫 사건을 기다리는 시간은 지수분포를 따르며, 시간 t 동안 사건이 한 번도 없는 확률로 대기 시간이 t보다 길 확률을 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>N</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi><mi>t</mi></mrow></msup><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003BB;</mi><mi>t</mi><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup></mrow><mrow><mi>k</mi><mo>&#x00021;</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(N_t=k)=e^{-\lambda t}\frac{(\lambda t)^k}{k!}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi><mi>t</mi></mrow></msup><mspace width="2em" /><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02265;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">P(T&gt;t)=e^{-\lambda t}\qquad(t\ge0)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>기댓값과 분산</dt>
+                <dd>
+                  <p>기댓값은 가능한 값들을 확률로 가중평균한 값이다. 분산은 각 값이 평균에서 떨어진 정도를 제곱해 평균한 것으로, 두 번째 모멘트와 평균의 제곱을 이용해서도 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>x</mi></munder><mi>x</mi><mspace width="0.167em" /><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X]=\sum_x x\,p_X(x)</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x02212;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\operatorname{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>정보이론</strong> · 섀넌 엔트로피, 결합·조건부 엔트로피, 상호정보량, 데이터 압축과 잡음 채널 부호화
-            <p>섀넌 엔트로피로 불확실성을 재고, 결합·조건부 엔트로피와 상호정보량으로 두 변수의 관계를 표현했다. 데이터 압축과 잡음 채널 부호화에서 엔트로피가 전송에 필요한 비트 수와 어떻게 연결되는지 살펴봤다.</p>
+            <h3>정보이론</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>섀넌 엔트로피</dt>
+                <dd>
+                  <p>일어날 확률이 작은 사건일수록 그 사건 하나가 알려 주는 정보량이 크다. 가능한 모든 사건의 정보량을 확률로 가중평균해 소스의 불확실성을 비트 단위로 나타냈다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mi>x</mi></munder><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">H(X)=-\sum_x p(x)\log_2 p(x)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>결합·조건부 엔트로피</dt>
+                <dd>
+                  <p>결합 엔트로피는 두 확률변수의 값을 함께 알기 전에 남아 있는 불확실성을 나타낸다. X를 먼저 알고 나서 Y에 대해 남은 불확실성이 조건부 엔트로피이며, 두 값을 순서대로 밝힐 때 필요한 평균 정보량을 연결했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo>&#x02223;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">H(X,Y)=H(X)+H(Y\mid X)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>상호정보량</dt>
+                <dd>
+                  <p>한 변수의 값을 알려 줬을 때 다른 변수의 불확실성이 얼마나 줄어드는지 상호정보량으로 재었다. 두 변수가 독립이면 한쪽 정보가 다른 쪽의 분포를 바꾸지 않아 상호정보량이 0이 된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mi>;</mi><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">I(X;Y)=H(X)-H(X\mid Y)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>데이터 압축과 잡음 채널 부호화</dt>
+                <dd>
+                  <p>무손실 압축을 위한 접두 부호에서는 자주 나오는 기호에 짧은 코드를 할당해 평균 길이를 소스 엔트로피에 가깝게 줄인다. 비트가 확률 q로 독립적으로 뒤집히는 대칭 채널에서는 오류 정정에 드는 여분의 정보량을 이진 엔트로피로 나타냈다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>&#x02113;</mi><mo stretchy="false">]</mo><mo>&#x02265;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">\mathbb E[\ell]\ge H(X)</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">C=1-h_2(q)</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>q</mi><msub><mi>log</mi><mn>2</mn></msub><mi>q</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">h_2(q)=-q\log_2q-(1-q)\log_2(1-q)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
         </ul>
       </div>
@@ -194,30 +391,231 @@
       <h1>일반물리학1</h1>
       <div class="note-content">
         <h2>배운 내용</h2>
-        <ul class="course-topics">
+        <ul class="course-topics" role="list">
           <li>
-            <strong>운동과 힘</strong> · 1·2차원 운동, 포물선 운동, 뉴턴 운동법칙, 마찰과 원운동
-            <p>속도와 가속도에 벡터를 사용하고, 포물선 운동을 수평·수직 성분으로 나눠 풀었다. 뉴턴 운동법칙을 적용해 마찰이 있는 물체와 원운동하는 물체에 작용하는 힘을 분석했다.</p>
+            <h3>운동과 힘</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>1·2차원 운동</dt>
+                <dd>
+                  <p>1차원에서는 좌표축의 방향을 정해 위치, 속도, 가속도의 부호를 해석했다. 2차원에서는 운동을 두 축의 성분으로 나누고, 가속도가 일정할 때 각 성분에 같은 운동 방정식을 적용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mover><mi>v</mi><mo stretchy="true">&#x02192;</mo></mover><mn>0</mn></msub><mi>t</mi><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mover><mi>a</mi><mo stretchy="true">&#x02192;</mo></mover><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\vec r(t)=\vec r_0+\vec v_0t+\tfrac12\vec a t^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>포물선 운동</dt>
+                <dd>
+                  <p>공기 저항을 무시하면 수평 속도는 일정하고 수직 속도만 중력 때문에 변한다. 두 성분의 식에 같은 시간 값을 넣어 궤적을 구하고, 수직 속도가 0이 되는 순간에 최고점에 도달함을 확인했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mrow><mn>0</mn><mi>x</mi></mrow></msub><mi>t</mi></mrow><annotation encoding="application/x-tex">x(t)=x_0+v_{0x}t</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mrow><mn>0</mn><mi>y</mi></mrow></msub><mi>t</mi><mo>&#x02212;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y(t)=y_0+v_{0y}t-\tfrac12 gt^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>뉴턴 운동법칙</dt>
+                <dd>
+                  <p>힘의 합이 0이면 정지 상태나 등속 직선 운동이 유지되고, 알짜힘이 있으면 물체가 그 방향으로 가속한다. 자유물체도를 그려 한 물체에 작용하는 힘만 모아 계산하고, 작용·반작용은 서로 다른 물체에 작용함을 구분했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mover><mi>F</mi><mo stretchy="true">&#x02192;</mo></mover><mi>i</mi></msub><mo>&#x0003D;</mo><mi>m</mi><mover><mi>a</mi><mo stretchy="true">&#x02192;</mo></mover></mrow><annotation encoding="application/x-tex">\sum_i\vec F_i=m\vec a</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>마찰과 원운동</dt>
+                <dd>
+                  <p>정지 마찰력은 미끄러지기 전까지 필요한 크기만큼 작용하고, 미끄러진 뒤에는 운동 마찰력을 적용했다. 원운동에서는 중심 방향의 알짜힘을 따로 계산해 마찰력이나 장력이 구심 가속도를 만드는 경우를 살펴봤다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>&#x02264;</mo><msub><mi>&#x003BC;</mi><mi>s</mi></msub><mi>N</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>f</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003BC;</mi><mi>k</mi></msub><mi>N</mi></mrow><annotation encoding="application/x-tex">f_s\le\mu_s N,\qquad f_k=\mu_k N</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x02211;</mo><msub><mi>F</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mi>m</mi><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum F_{\mathrm{in}}=m\frac{v^2}{r}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>에너지와 운동량</strong> · 일과 역학적 에너지, 운동량 보존, 탄성·비탄성 충돌과 질량중심
-            <p>힘이 한 일과 운동에너지의 변화를 연결하고, 역학적 에너지가 보존되는 조건을 살펴봤다. 탄성·비탄성 충돌에서 운동량과 운동에너지가 어떻게 달라지는지 비교하고, 여러 물체의 운동을 질량중심으로 정리했다.</p>
+            <h3>에너지와 운동량</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>일과 역학적 에너지</dt>
+                <dd>
+                  <p>힘의 이동 방향 성분을 경로를 따라 더해 일을 구하고, 알짜힘이 한 일이 운동에너지 변화와 같음을 이용했다. 중력이나 용수철 힘처럼 보존력만 일을 하면 운동에너지와 퍼텐셜 에너지의 합이 일정하다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mo>&#x0222B;</mo><msub><mover><mi>F</mi><mo stretchy="true">&#x02192;</mo></mover><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x000B7;</mo><mi>d</mi><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mo>&#x0003D;</mo><mi>&#x00394;</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">W_{\mathrm{net}}=\int \vec F_{\mathrm{net}}\cdot d\vec r=\Delta K</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>&#x0002B;</mo><mi>U</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mo>&#x0002E;</mo></mrow></mrow><annotation encoding="application/x-tex">K+U=\mathrm{const.}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>운동량 보존</dt>
+                <dd>
+                  <p>계에 작용한 외부 충격량이 0이면 계 전체의 운동량이 일정하다. 여러 물체가 힘을 주고받는 동안에도 전체 운동량을 성분별로 비교해 충돌 전후의 속도를 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><msub><mover><mi>P</mi><mo stretchy="true">&#x02192;</mo></mover><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mo>&#x0222B;</mo><msub><mover><mi>F</mi><mo stretchy="true">&#x02192;</mo></mover><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta\vec P_{\mathrm{tot}}=\int\vec F_{\mathrm{ext}}\,dt</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>탄성·비탄성 충돌과 질량중심</dt>
+                <dd>
+                  <p>외부 충격량이 없는 탄성 충돌에서는 운동량과 운동에너지가 모두 보존되고, 비탄성 충돌에서는 운동에너지의 일부가 변형이나 열 등으로 바뀔 수 있다. 각 물체의 위치를 질량으로 가중평균해 질량중심을 구하고, 계 전체의 운동을 그 점으로 추적했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub><msub><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mi>i</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\vec r_{\mathrm{cm}}=\frac{\sum_i m_i\vec r_i}{\sum_i m_i}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>회전과 중력</strong> · 관성모멘트, 토크와 각운동량, 구름 운동, 만유인력과 케플러 법칙
-            <p>관성모멘트와 토크로 강체의 회전을 설명하고, 구름 운동에서는 병진과 회전을 함께 다뤘다. 각운동량 보존과 만유인력을 행성 궤도 및 케플러 법칙과 연결했다.</p>
+            <h3>회전과 중력</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>관성모멘트</dt>
+                <dd>
+                  <p>관성모멘트는 질량이 회전축에서 얼마나 멀리 분포하는지에 따라 달라진다. 같은 물체도 축을 바꾸면 관성모멘트가 달라지므로 회전 운동에너지를 계산할 때 기준축부터 정했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>m</mi><mi>i</mi></msub><msubsup><mi>r</mi><mrow><mi>&#x027C2;</mi><mi>i</mi></mrow><mrow><mspace width="0.167em" /><mn>2</mn></mrow></msubsup><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>K</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>I</mi><msup><mi>&#x003C9;</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I=\sum_i m_i r_{\perp i}^{\,2},\qquad K_{\mathrm{rot}}=\tfrac12 I\omega^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>토크와 각운동량</dt>
+                <dd>
+                  <p>회전축에서 힘의 작용선까지의 거리가 토크의 크기를 결정한다. 외부 토크가 0이면 각운동량이 보존되므로, 관성모멘트가 변할 때 각속도가 어떻게 바뀌는지 설명할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>&#x003C4;</mi><mo stretchy="true">&#x02192;</mo></mover><mo>&#x0003D;</mo><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mo>&#x000D7;</mo><mover><mi>F</mi><mo stretchy="true">&#x02192;</mo></mover><mo>&#x0002C;</mo><mspace width="2em" /><mo>&#x02211;</mo><msub><mover><mi>&#x003C4;</mi><mo stretchy="true">&#x02192;</mo></mover><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mover><mi>L</mi><mo stretchy="true">&#x02192;</mo></mover></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\vec\tau=\vec r\times\vec F,\qquad \sum\vec\tau_{\mathrm{ext}}=\frac{d\vec L}{dt}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>구름 운동</dt>
+                <dd>
+                  <p>미끄러지지 않고 구르는 물체는 질량중심의 이동과 그 중심을 둘러싼 회전을 동시에 한다. 접점이 지면에 대해 순간적으로 정지한다는 조건에서 질량중심의 속도와 각속도를 연결해 전체 운동에너지를 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mi>R</mi><mi>&#x003C9;</mi></mrow><annotation encoding="application/x-tex">v_{\mathrm{cm}}=R\omega</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>M</mi><msubsup><mi>v</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow><mn>2</mn></msubsup><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>I</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><msup><mi>&#x003C9;</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K=\tfrac12 Mv_{\mathrm{cm}}^2+\tfrac12 I_{\mathrm{cm}}\omega^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>만유인력과 케플러 법칙</dt>
+                <dd>
+                  <p>거리의 제곱에 반비례하는 중력으로 행성이 태양을 한 초점으로 하는 타원 궤도를 도는 현상을 설명했다. 태양을 기준으로 각운동량이 일정하면 같은 시간에 같은 면적을 쓸고, 같은 중심 천체를 도는 궤도에서는 주기의 제곱이 긴반지름의 세제곱에 비례한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>T</mi><mn>2</mn></msup><mo>&#x0221D;</mo><msup><mi>a</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">F=\frac{GMm}{r^2},\qquad T^2\propto a^3</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>진동과 파동</strong> · 단순 조화 운동, 감쇠·강제 진동과 공명, 도플러 효과, 간섭과 정상파
-            <p>용수철과 진자에서 단순 조화 운동을 다루고, 감쇠와 외력이 진동 및 공명에 미치는 영향을 살펴봤다. 파동의 중첩으로 간섭과 정상파가 생기는 과정과, 상대 운동에 따라 관측 주파수가 바뀌는 도플러 효과를 배웠다.</p>
+            <h3>진동과 파동</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>단순 조화 운동</dt>
+                <dd>
+                  <p>용수철처럼 복원력이 평형 위치로부터의 변위에 비례하면 단순 조화 운동이 나타난다. 위치를 사인이나 코사인 함수로 쓰고, 작은 각도에서 움직이는 진자에도 같은 형태를 적용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover><mi>x</mi><mo>&#x000A8;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mi>x</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003C9;</mi><mo>&#x0003D;</mo><msqrt><mrow><mi>k</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">m\ddot x=-kx,\qquad \omega=\sqrt{k/m}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C9;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">x(t)=A\cos(\omega t+\phi)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>감쇠·강제 진동과 공명</dt>
+                <dd>
+                  <p>감쇠가 있으면 에너지가 빠져나가 자유진동의 진폭이 줄어든다. 주기적인 외력이 에너지를 공급하면 강제 진동이 이어지며, 감쇠가 작을 때 외력의 각주파수가 고유 각주파수에 가까우면 진폭이 크게 나타난다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover><mi>x</mi><mo>&#x000A8;</mo></mover><mo>&#x0002B;</mo><mi>b</mi><mover><mi>x</mi><mo>&#x002D9;</mo></mover><mo>&#x0002B;</mo><mi>k</mi><mi>x</mi><mo>&#x0003D;</mo><msub><mi>F</mi><mn>0</mn></msub><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003C9;</mi><mrow><mi>&#x00064;</mi></mrow></msub><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">m\ddot x+b\dot x+kx=F_0\cos(\omega_{\mathrm{d}}t)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>도플러 효과</dt>
+                <dd>
+                  <p>음원과 관측자가 가까워지면 파면이 관측자를 더 자주 지나므로 관측 주파수가 높아진다. 관측자와 음원이 서로에게 다가가는 방향의 속도를 각각 양수로 두어 주파수 식을 적용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub><mfrac><mrow><mi>v</mi><mo>&#x0002B;</mo><msub><mi>v</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub></mrow><mrow><mi>v</mi><mo>&#x02212;</mo><msub><mi>v</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_{\mathrm{obs}}=f_{\mathrm{src}}\frac{v+v_{\mathrm{obs}}}{v-v_{\mathrm{src}}}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>간섭과 정상파</dt>
+                <dd>
+                  <p>두 파동의 위상차에 따라 진폭이 커지는 보강 간섭과 줄어드는 상쇄 간섭을 구분했다. 반대 방향으로 진행하는 같은 주파수의 파동을 겹쳐 마디와 배가 생기는 과정을 살펴보고, 양끝이 고정된 줄에서 가능한 파장을 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>&#x0003D;</mo><mi>n</mi><mfrac><mrow><msub><mi>&#x003BB;</mi><mi>n</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>f</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi><mi>v</mi></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">L=n\frac{\lambda_n}{2},\qquad f_n=\frac{nv}{2L}\quad(n=1,2,\ldots)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>유체</strong> · 압력과 부력, 연속 방정식, 베르누이 방정식
-            <p>정지한 유체에서 깊이에 따른 압력과 물체가 받는 부력을 다뤘다. 연속 방정식으로 관의 단면적과 유속을 연결하고, 베르누이 방정식으로 흐르는 유체의 압력·유속·높이 관계를 살펴봤다.</p>
+            <h3>유체</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>압력과 부력</dt>
+                <dd>
+                  <p>정지한 유체에서는 깊이가 깊어질수록 위쪽 유체의 무게 때문에 압력이 커진다. 물체의 아래쪽과 위쪽에 서로 다른 압력이 작용해 생기는 알짜힘이 부력이며, 그 크기는 물체가 밀어낸 유체의 무게와 같다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>&#x0003D;</mo><msub><mi>p</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>&#x003C1;</mi><mi>g</mi><mi>h</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>F</mi><mrow><mi>&#x00042;</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003C1;</mi><mrow><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mi>g</mi><msub><mi>V</mi><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">p=p_0+\rho gh,\qquad F_{\mathrm{B}}=\rho_{\mathrm{fluid}}gV_{\mathrm{disp}}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>연속 방정식</dt>
+                <dd>
+                  <p>비압축성 유체가 정상적으로 흐르면 관의 어느 단면을 지나도 같은 시간 동안 같은 부피가 통과한다. 이 조건으로 단면이 좁아지는 부분에서 유속이 커짐을 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>A</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">A_1v_1=A_2v_2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>베르누이 방정식</dt>
+                <dd>
+                  <p>점성을 무시할 수 있는 비압축성 유체의 정상 흐름에서, 같은 유선을 따라 압력항·운동에너지항·위치에너지항의 합이 일정하다. 높이가 같은 두 지점에서는 빠르게 흐르는 쪽의 압력이 더 낮다는 관계를 이 식으로 설명했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>&#x003C1;</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003C1;</mi><mi>g</mi><mi>h</mi><mo>&#x0003D;</mo><mtext>constant</mtext></mrow><annotation encoding="application/x-tex">p+\tfrac12\rho v^2+\rho gh=\text{constant}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>열과 기체</strong> · 이상기체와 기체 분자 운동론, 열역학 제1·제2법칙, 카르노 기관과 엔트로피
-            <p>이상기체의 압력과 온도를 분자 운동과 연결하고, 열역학 제1법칙으로 열과 일이 내부에너지를 어떻게 바꾸는지 계산했다. 카르노 기관의 효율과 비가역 과정의 엔트로피 변화를 통해 제2법칙을 공부했다.</p>
+            <h3>열과 기체</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>이상기체와 기체 분자 운동론</dt>
+                <dd>
+                  <p>이상기체 상태방정식으로 압력, 부피, 절대온도의 관계를 계산했다. 기체가 용기 벽에 주는 압력을 분자의 충돌로 설명하고, 절대온도를 분자 한 개의 평균 병진 운동에너지와 연결했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mi>V</mi><mo>&#x0003D;</mo><mi>n</mi><mi>R</mi><mi>T</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x027E8;</mi><msub><mi>K</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle><msub><mi>k</mi><mrow><mi mathvariant="normal">B</mi></mrow></msub><mi>T</mi></mrow><annotation encoding="application/x-tex">pV=nRT,\qquad \langle K_{\mathrm{trans}}\rangle=\tfrac32 k_{\mathrm B}T</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>열역학 제1·제2법칙</dt>
+                <dd>
+                  <p>제1법칙에서는 계가 받은 열과 계가 한 일을 구분해 내부에너지의 변화를 계산했다. 제2법칙에서는 자발적인 과정의 방향을 엔트로피로 판단하고, 고립계의 총 엔트로피가 감소하지 않는다는 조건을 사용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><mi>U</mi><mo>&#x0003D;</mo><mi>Q</mi><mo>&#x02212;</mo><mi>W</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x00394;</mi><msub><mi>S</mi><mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x02265;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta U=Q-W,\qquad \Delta S_{\mathrm{isolated}}\ge 0</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>카르노 기관과 엔트로피</dt>
+                <dd>
+                  <p>두 열원 사이를 오가는 가역 카르노 기관의 최대 효율을 열원의 절대온도로 나타냈다. 엔트로피 변화는 같은 두 상태를 잇는 가역 경로를 잡아 계산하고, 비가역 과정에서는 계와 주변을 합한 엔트로피가 증가함을 비교했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>&#x003B7;</mi><mrow><mi mathvariant="normal">C</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">C</mi></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">H</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta_{\mathrm C}=1-\frac{T_{\mathrm C}}{T_{\mathrm H}}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><mi>S</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mrow><mi>&#x003B4;</mi><msub><mi>Q</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta S=\int_1^2\frac{\delta Q_{\mathrm{rev}}}{T}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
         </ul>
       </div>
@@ -228,26 +626,187 @@
       <h1>양자정보공학입문1</h1>
       <div class="note-content">
         <h2>배운 내용</h2>
-        <ul class="course-topics">
+        <ul class="course-topics" role="list">
           <li>
-            <strong>선형대수 기초</strong> · 행렬 연산과 행렬식, 벡터공간, 선형독립, 기저와 차원
-            <p>행렬 연산과 행렬식의 성질을 익히고 연립방정식을 행렬로 표현했다. 벡터들의 선형독립을 확인하고, 기저를 골라 벡터공간의 차원과 각 벡터의 좌표를 구했다.</p>
+            <h3>선형대수 기초</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>행렬 연산과 행렬식</dt>
+                <dd>
+                  <p>연립방정식을 행렬과 벡터의 곱으로 쓰고, 행렬곱의 순서에 따라 결과가 달라짐을 비교했다. 정사각행렬의 행렬식이 0인지 확인해 역행렬의 존재와 해의 유일성을 판단했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi mathvariant="bold">x</mi><mo>&#x0003D;</mo><mi mathvariant="bold">b</mi><mo>&#x0002C;</mo><mspace width="2em" /><mo movablelimits="true">det</mo><mi>A</mi><mo>&#x02260;</mo><mn>0</mn><mtext>&#x000A0;</mtext><mi>&#x027FA;</mi><mtext>&#x000A0;</mtext><mo>&#x02203;</mo><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A\mathbf x=\mathbf b,\qquad \det A\ne0\ \Longleftrightarrow\ \exists A^{-1}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>벡터공간</dt>
+                <dd>
+                  <p>벡터공간에서는 두 벡터를 더하거나 스칼라를 곱해도 결과가 같은 공간에 남는다. 주어진 벡터들로 만들 수 있는 모든 선형결합을 모아 그 벡터들이 생성하는 부분공간을 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>span</mo><mo stretchy="false">&#x0007B;</mo><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>v</mi><mi>n</mi></msub><mo stretchy="false">&#x0007D;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>c</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x0007D;</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{span}\{v_1,\ldots,v_n\}=\left\{\sum_{i=1}^n c_i v_i\right\}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>선형독립</dt>
+                <dd>
+                  <p>벡터들의 선형결합으로 영벡터를 만드는 방법이 모든 계수를 0으로 두는 경우뿐이면 선형독립이다. 계수 연립방정식을 풀어 영이 아닌 해가 있는지 확인하고, 종속인 집합에서는 일부 벡터가 나머지의 선형결합으로 표현됨을 살펴봤다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn><mtext>&#x000A0;</mtext><mi>&#x027F9;</mi><mtext>&#x000A0;</mtext><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn><mspace width="1em" /><mtext>for&#x000A0;all&#x000A0;</mtext><mi>i</mi></mrow><annotation encoding="application/x-tex">\sum_i c_i v_i=0\ \Longrightarrow\ c_i=0\quad\text{for all }i</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>기저와 차원</dt>
+                <dd>
+                  <p>기저는 공간 전체를 생성하면서도 선형독립인 벡터들의 집합이다. 기저를 정하면 벡터를 유일한 좌표로 나타낼 수 있고, 기저 벡터의 수가 공간의 차원이 된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>c</mi><mi>i</mi></msub><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><mi>d</mi><mo>&#x0003D;</mo><mi>dim</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">v=\sum_{i=1}^{d}c_i b_i,\qquad d=\dim V</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>선형변환과 양자 연산자</strong> · 기저변환, 복소 내적과 그람–슈미트 정규직교화, 고유값·대각화, 에르미트·유니터리 행렬
-            <p>선형변환을 행렬로 나타내고, 복소 내적과 그람–슈미트 정규직교화로 기저를 다뤘다. 고유값·고유벡터와 대각화를 배운 뒤, 관측량을 나타내는 에르미트 연산자와 상태 변환에 쓰이는 유니터리 연산자로 연결했다.</p>
+            <h3>선형변환과 양자 연산자</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>기저변환</dt>
+                <dd>
+                  <p>같은 벡터라도 기저를 다르게 고르면 좌표가 바뀐다. 새 기저 벡터들의 옛 좌표를 열로 모은 행렬을 사용해 벡터 좌표와 선형변환의 행렬을 함께 바꿨다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>v</mi><msub><mo stretchy="false">]</mo><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">[</mo><mi>v</mi><msub><mo stretchy="false">]</mo><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">[v]_{\mathrm{old}}=P[v]_{\mathrm{new}}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>A</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mi>P</mi></mrow><annotation encoding="application/x-tex">A_{\mathrm{new}}=P^{-1}A_{\mathrm{old}}P</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>복소 내적과 그람–슈미트 정규직교화</dt>
+                <dd>
+                  <p>복소 벡터의 내적은 한쪽 벡터를 켤레전치해 구하고, 내적이 0이면 두 벡터가 직교한다고 판단했다. 그람–슈미트 과정에서는 이미 구한 방향으로의 정사영을 뺀 뒤 길이를 1로 맞춰 같은 공간의 정규직교 기저를 만들었다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x027E8;</mi><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><msup><mi>u</mi><mi>&#x02020;</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">\langle u,v\rangle=u^\dagger v</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mi>k</mi></msub><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003C;</mo><mi>k</mi></mrow></munder><msub><mi>q</mi><mi>j</mi></msub><mi>&#x027E8;</mi><msub><mi>q</mi><mi>j</mi></msub><mo>&#x0002C;</mo><msub><mi>v</mi><mi>k</mi></msub><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">w_k=v_k-\sum_{j&lt;k}q_j\langle q_j,v_k\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>w</mi><mi>k</mi></msub></mrow><mrow><mo>&#x02016;</mo><msub><mi>w</mi><mi>k</mi></msub><mo>&#x02016;</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">q_k=\frac{w_k}{\lVert w_k\rVert}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>고유값·대각화</dt>
+                <dd>
+                  <p>고유벡터는 행렬을 작용시켜도 자기 자신에 고유값을 곱한 형태로 바뀐다. 선형독립인 고유벡터가 충분하면 그 벡터들을 열로 놓아 행렬을 대각화하고, 새 기저에서는 각 방향에 고유값만 곱하면 된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><msub><mi>v</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Av_i=\lambda_i v_i</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>A</mi><mi>P</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mi>d</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>에르미트·유니터리 행렬</dt>
+                <dd>
+                  <p>에르미트 행렬은 켤레전치가 자기 자신과 같고 고유값이 실수여서 관측량을 표현할 수 있다. 유니터리 행렬은 상태의 내적과 길이를 보존하므로, 양자 상태를 가역적으로 변환하는 데 쓰인다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>H</mi><mi>&#x02020;</mi></msup><mo>&#x0003D;</mo><mi>H</mi><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>U</mi><mi>&#x02020;</mi></msup><mi>U</mi><mo>&#x0003D;</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">H^\dagger=H,\qquad U^\dagger U=I</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>큐비트와 측정</strong> · 슈테른–게를라흐 실험, 브라–켓 표기, 측정 기저에 따른 확률, 상대위상과 블로흐 구
-            <p>슈테른–게를라흐 실험에서 측정 방향에 따라 스핀의 관측 결과가 어떻게 달라지는지 살펴봤다. 큐비트 상태를 브라–켓 표기와 블로흐 구로 나타내고, 측정 기저와 상대위상이 결과에 어떤 역할을 하는지 공부했다.</p>
+            <h3>큐비트와 측정</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>슈테른–게를라흐 실험</dt>
+                <dd>
+                  <p>불균일한 자기장을 통과한 입자 빔이 두 갈래로 나뉘는 현상을 스핀 성분의 측정과 연결했다. 같은 방향으로 다시 측정할 때와 다른 방향으로 측정할 때의 결과가 어떻게 달라지는지 비교했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>z</mi></msub><mo>&#x0007C;</mo><mi>&#x000B1;</mi><mi>z</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mfrac><mrow><mi>&#x0210F;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0007C;</mo><mi>&#x000B1;</mi><mi>z</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">S_z\lvert\pm z\rangle=\pm\frac{\hbar}{2}\lvert\pm z\rangle</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>브라–켓 표기</dt>
+                <dd>
+                  <p>상태 벡터를 켓으로, 그 켤레전치를 브라로 쓰고, 브라와 켓의 곱으로 상태 사이의 내적을 계산했다. 순서를 바꾼 외적은 연산자가 되며, 정규화한 상태의 외적을 그 방향으로의 정사영으로 해석했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo>&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02020;</mi></msup></mrow><annotation encoding="application/x-tex">\langle\psi\rvert=(\lvert\psi\rangle)^\dagger</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>&#x003C8;</mi></msub><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo>&#x0007C;</mo></mrow><annotation encoding="application/x-tex">P_\psi=\lvert\psi\rangle\langle\psi\rvert</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>측정 기저에 따른 확률</dt>
+                <dd>
+                  <p>상태를 측정 기저로 전개해 각 결과에 해당하는 복소 진폭을 구했다. 그 진폭의 절댓값을 제곱하면 결과의 확률이 되므로, 같은 상태도 다른 기저로 측정하면 확률이 달라질 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">|</mo><mi>&#x027E8;</mi><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02223;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><msup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p(i)=\bigl|\langle b_i\mid\psi\rangle\bigr|^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>상대위상과 블로흐 구</dt>
+                <dd>
+                  <p>단일 큐비트의 전체 위상을 제거하고, 두 성분의 크기 비율과 상대위상으로 블로흐 구 위의 점을 정했다. 상대위상은 계산 기저의 확률을 유지하면서도 다른 기저에서의 간섭과 측정 확률을 바꿀 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>cos</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003D5;</mi></mrow></msup><mi>sin</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\lvert\psi\rangle=\cos\frac{\theta}{2}\lvert0\rangle+e^{i\phi}\sin\frac{\theta}{2}\lvert1\rangle</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>양자 키 분배</strong> · 광자 편광을 이용한 BB84의 상태 준비, 측정과 기저 비교
-            <p>BB84에서 송신자가 두 편광 기저 중 하나로 큐비트를 준비하고, 수신자가 무작위로 고른 기저로 측정하는 과정을 따라갔다. 공개 채널로 기저를 비교해 같은 기저를 사용한 결과를 키 후보로 남기는 방법을 정리했다.</p>
+            <h3>양자 키 분배</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>광자 편광을 이용한 BB84의 상태 준비</dt>
+                <dd>
+                  <p>송신자는 무작위로 비트와 편광 기저를 골라 네 편광 상태 중 하나를 준비한다. 수평·수직 편광과 두 대각 편광을 사용하면, 한 기저에서 확정된 상태를 다른 기저로 측정할 때 두 결과가 같은 확률로 나온다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><mi>&#x000B1;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x0007C;</mo><mi>H</mi><mi>&#x027E9;</mi><mi>&#x000B1;</mi><mo>&#x0007C;</mo><mi>V</mi><mi>&#x027E9;</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lvert\pm\rangle=\frac{\lvert H\rangle\pm\lvert V\rangle}{\sqrt2}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>측정과 기저 비교</dt>
+                <dd>
+                  <p>수신자도 각 광자를 어느 기저로 측정할지 독립적으로 고르며, 두 사람이 각각 두 기저를 같은 확률로 선택하면 절반 정도에서 기저가 일치한다. 공개 채널에서 사용한 기저만 비교해 일치한 결과를 키 후보로 남긴다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>same&#x000A0;basis</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P(\text{same basis})=\tfrac12</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
           <li>
-            <strong>양자 얽힘</strong> · 텐서곱과 벨 상태, EPR 역설, 벨 부등식과 국소 실재론
-            <p>텐서곱으로 두 큐비트의 상태를 나타내고, 개별 큐비트 상태의 곱으로 쓸 수 없는 벨 상태를 다뤘다. EPR 역설과 벨 부등식을 통해 양자역학이 예측하는 측정 상관관계와 국소 실재론이 허용하는 범위를 비교했다.</p>
+            <h3>양자 얽힘</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>텐서곱과 벨 상태</dt>
+                <dd>
+                  <p>두 개별 큐비트의 상태를 결합할 때 텐서곱을 써서 두 큐비트의 계산 기저를 만들었다. 벨 상태는 독립적인 두 단일 큐비트 상태의 곱으로 분리할 수 없으며, 각 큐비트를 따로 측정하면 결과 사이에 상관관계가 나타난다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><msup><mi>&#x003A6;</mi><mo>&#x0002B;</mo></msup><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mo>&#x0007C;</mo><mn>11</mn><mi>&#x027E9;</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lvert\Phi^+\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>EPR 역설</dt>
+                <dd>
+                  <p>얽힌 두 입자를 멀리 분리한 뒤 같은 방향의 스핀을 측정하면 한쪽 결과로 다른 쪽 결과를 예측할 수 있다. 이런 예측이 가능하다는 사실을 바탕으로, 국소성을 가정했을 때 양자 상태가 물리적 실재를 완전히 기술하는지에 관한 EPR의 문제 제기를 살펴봤다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>벨 부등식과 국소 실재론</dt>
+                <dd>
+                  <p>강의의 세 기저 예제에서는 같은 기저를 고르면 두 결과가 항상 일치한다는 조건을 뒀다. 이 조건에서 미리 정해진 국소 응답은 아홉 가지 기저 조합 중 적어도 다섯 가지에서 일치하지만, 얽힌 상태에 대한 양자역학의 일치 확률은 절반이다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mn>9</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P_{\mathrm{local}}(\mathrm{agree})\ge\tfrac59</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">Q</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>&#x000B7;</mo><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P_{\mathrm{QM}}(\mathrm{agree})=\tfrac13\cdot1+\tfrac23\cdot\tfrac14=\tfrac12</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
           </li>
         </ul>
       </div>
