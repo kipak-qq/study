@@ -23,7 +23,203 @@
       <p class="note-back"><a href="./courses.html#2026년-2학기">← 학부 수업</a></p>
       <h1>문제해결과 알고리즘</h1>
       <div class="note-content">
-        <p class="note-empty">아직 작성한 노트가 없습니다.</p>
+        <h2>배운 내용</h2>
+        <ul class="course-topics" role="list">
+          <li>
+            <h3>문제 명세와 알고리즘 검증</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>입출력·경계 사례·테스트</dt>
+                <dd>
+                  <p>문제를 입력, 출력, 제약조건으로 나눈 뒤 작은 예를 손으로 추적했다. 구현 전에 빈 입력, 결과가 없는 경우, 여러 답이 나올 때의 규칙을 명세에 적고, 작성한 코드가 그 명세와 시간복잡도를 만족하는지 검토했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>파이썬과 첫 중복 원소</dt>
+                <dd>
+                  <p>함수의 반환값과 타입 표기, 딕셔너리 조회를 복습했다. 첫 중복 원소 문제에서는 여러 중복 값 가운데 첫 등장 위치가 가장 앞선 값을 찾도록 조건을 명확히 하고, 처음 본 위치를 딕셔너리에 저장했다.</p>
+                  <pre><code class="language-python">def first_duplicate(values):
+    first_position = {}
+    best_index = len(values)
+    result = None
+
+    for index, value in enumerate(values):
+        if value not in first_position:
+            first_position[value] = index
+        elif first_position[value] &lt; best_index:
+            best_index = first_position[value]
+            result = value
+    return result</code></pre>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>시간복잡도와 공간복잡도</dt>
+                <dd>
+                  <p>입력 크기에 따라 반복문과 자료구조 연산이 몇 번 실행되는지 세었다. 같은 문제를 중첩 반복문으로 풀 때와 집합으로 한 번 순회할 때, 실행 시간과 추가 저장 공간이 어떻게 달라지는지 비교했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>자료구조와 그래프 탐색</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>리스트·스택·큐</dt>
+                <dd>
+                  <p>파이썬 리스트의 끝에서 삽입·삭제하는 비용과 맨 앞에서 삭제하는 비용을 비교했다. 최근에 들어온 원소부터 처리하는 문제에는 리스트를 스택으로 쓰고, 먼저 들어온 원소부터 처리하는 큐에는 양쪽 끝에서 연산할 수 있는 deque를 사용했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>트리와 그래프 표현</dt>
+                <dd>
+                  <p>참조로 연결된 노드로 이진 트리를 구성하고, 전위·중위·후위 순회에서 노드를 방문하는 시점을 비교했다. 그래프는 간선 목록, 인접 행렬, 인접 리스트로 표현하고 필요한 조회와 순회에 따라 자료구조를 선택했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>DFS·BFS와 최단 거리</dt>
+                <dd>
+                  <p>깊이 우선 탐색으로 연결 요소를 구하고, 너비 우선 탐색에서는 정점을 처음 큐에 넣을 때 방문 표시와 거리를 기록했다. 이웃을 한 겹씩 확장하는 BFS를 가중치가 없는 그래프와 격자 미로의 최단 거리에 적용했다.</p>
+                  <pre><code class="language-python"># graph[v]에는 정점 v의 이웃이 들어 있다.
+from collections import deque
+
+def bfs_distances(graph, start):
+    distances = {start: 0}
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph[node]:
+            if neighbor not in distances:
+                distances[neighbor] = distances[node] + 1
+                queue.append(neighbor)
+    return distances</code></pre>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>정렬과 탐색, 완전탐색과 분할 정복</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>삽입 정렬과 이진 탐색</dt>
+                <dd>
+                  <p>삽입 정렬이 이미 정렬된 앞부분에 다음 원소를 끼워 넣는 과정을 추적하고, 입력 순서에 따라 비교 횟수가 어떻게 달라지는지 살펴봤다. 정렬된 배열에서 이진 탐색은 중앙값과 비교할 때마다 후보 구간을 절반 가까이 줄인다.</p>
+                  <pre><code class="language-python"># values는 오름차순이고, 값이 없으면 -1을 반환한다.
+def binary_search(values, target):
+    low, high = 0, len(values) - 1
+
+    while low &lt;= high:
+        middle = (low + high) // 2
+        if values[middle] == target:
+            return middle
+        if values[middle] &lt; target:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return -1</code></pre>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>완전탐색과 기준 구현</dt>
+                <dd>
+                  <p>버블 정렬의 반복 비교와 0/1 배낭 문제의 모든 부분집합 열거를 다뤘다. 작은 입력에서는 느리더라도 답을 빠짐없이 찾는 구현을 만들어 더 빠른 풀이의 결과와 비교했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>분할 정복과 병합 정렬</dt>
+                <dd>
+                  <p>배열을 절반으로 나눠 각각 정렬하고, 정렬된 두 배열의 앞 원소를 비교하며 병합했다. 재귀 트리에서 한 층의 병합 비용과 층수를 따로 세어 전체 시간복잡도를 구했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>탐욕 알고리즘과 가중치 그래프</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>탐욕적 선택과 반례</dt>
+                <dd>
+                  <p>회의실 배정에서 가장 일찍 끝나는 회의를 고르는 선택이 이후에 남는 시간을 어떻게 늘리는지 설명했다. 큰 동전부터 고르는 전략의 반례와, 분할 가능 배낭 문제의 단위 무게당 가치 기준이 0/1 배낭에서 실패하는 경우를 비교했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>힙과 다익스트라</dt>
+                <dd>
+                  <p>최소 힙으로 현재까지 알려진 거리가 가장 작은 정점을 고르고, 간선을 따라 더 짧은 거리를 찾으면 값을 갱신했다. 가중치가 음이 아닐 때만 이 순서로 최단 거리를 확정할 수 있으며, 이전 거리로 들어간 힙 항목은 꺼낼 때 건너뛴다.</p>
+                  <pre><code class="language-python"># graph[v]는 (이웃, 가중치)의 목록이다.
+# 정점 번호는 정수, 가중치는 0 이상이다.
+from heapq import heappop, heappush
+from math import inf
+
+def dijkstra(graph, start):
+    distances = {start: 0}
+    queue = [(0, start)]
+
+    while queue:
+        distance, node = heappop(queue)
+        if distance != distances[node]:
+            continue
+        for neighbor, weight in graph[node]:
+            candidate = distance + weight
+            if candidate &lt; distances.get(neighbor, inf):
+                distances[neighbor] = candidate
+                heappush(queue, (candidate, neighbor))
+    return distances</code></pre>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>동적 계획법과 백트래킹</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>상태·점화식·계산 순서</dt>
+                <dd>
+                  <p>여러 재귀 호출에서 같은 하위 문제가 반복되는지 확인하고, 메모이제이션과 표를 채우는 방식을 비교했다. 거스름돈 문제에서는 마지막에 쓸 동전별로 이전 금액의 답을 참조하고, 격자 문제에서는 위와 왼쪽 칸의 답으로 현재 칸의 경로 수나 최소 비용을 구했다.</p>
+                  <pre><code class="language-python"># 동전의 액면가는 양의 정수, 목표 금액은 0 이상이다.
+from math import inf
+
+def min_coins(coins, amount):
+    best = [0] + [inf] * amount
+    for total in range(1, amount + 1):
+        for coin in coins:
+            if coin &lt;= total:
+                best[total] = min(best[total], best[total - coin] + 1)
+    return best[amount] if best[amount] &lt; inf else None</code></pre>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>0/1 배낭과 벨만–포드</dt>
+                <dd>
+                  <p>0/1 배낭은 물건을 넣는 경우와 빼는 경우를 비교해 최대 가치를 채우고, 표를 거슬러 올라가 실제 선택을 복원했다. 벨만–포드는 사용할 간선 수를 제한한 최단 거리 문제를 단계별로 풀어 음의 간선이 있는 그래프를 다뤘다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>백트래킹과 그래프 색칠</dt>
+                <dd>
+                  <p>정점을 하나씩 색칠하면서 이미 색이 배정된 이웃과 충돌하는 후보를 제외했다. 다음 정점에서 막히면 직전 배정을 지우고 다른 색을 시도했으며, 정점의 처리 순서에 따라 방문하는 후보 수가 달라짐을 살펴봤다.</p>
+                  <pre><code class="language-python"># 정점 번호는 0부터 시작하고, 자기 루프가 없는 무방향 그래프다.
+def color_graph(graph, color_count):
+    colors = [None] * len(graph)
+
+    def place(vertex):
+        if vertex == len(graph):
+            return True
+        for color in range(color_count):
+            if any(colors[neighbor] == color for neighbor in graph[vertex]):
+                continue
+            colors[vertex] = color
+            if place(vertex + 1):
+                return True
+            colors[vertex] = None
+        return False
+
+    return colors if place(0) else None</code></pre>
+                </dd>
+              </div>
+            </dl>
+          </li>
+        </ul>
       </div>
     </article>
 
@@ -71,7 +267,108 @@
       <p class="note-back"><a href="./courses.html#2026년-1학기">← 학부 수업</a></p>
       <h1>고전물리학</h1>
       <div class="note-content">
-        <p class="note-empty">아직 작성한 노트가 없습니다.</p>
+        <h2>배운 내용</h2>
+        <ul class="course-topics" role="list">
+          <li>
+            <h3>뉴턴 역학과 보존법칙</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>관성계와 좌표계</dt>
+                <dd>
+                  <p>관성계에서 뉴턴의 세 법칙을 정리하고, 직교좌표와 극좌표로 속도와 가속도를 계산했다. 극좌표에서는 위치에 따라 기저 벡터의 방향도 변하므로 이를 함께 미분했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><mi mathvariant="bold">F</mi><mo>=</mo><mi>m</mi><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\sum\mathbf F=m\mathbf a</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>공기 저항과 하전 입자</dt>
+                <dd>
+                  <p>저항력이 속력에 비례할 때와 속력의 제곱에 비례할 때 포물체 운동이 어떻게 달라지는지 살펴봤다. 균일한 자기장에서는 속도를 자기장에 평행한 성분과 수직인 성분으로 나눠 나선 궤도를 구했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>운동량·각운동량·에너지</dt>
+                <dd>
+                  <p>충돌과 질량중심 운동에 선운동량 보존을 적용하고, 외부 토크와 각운동량의 변화를 연결했다. 보존력이 한 일은 경로에 무관하다는 점을 이용해 퍼텐셜 에너지를 정의하고 운동 범위를 구했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>진동과 푸리에 급수</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>자유·감쇠 진동</dt>
+                <dd>
+                  <p>복원력이 변위에 비례하는 계에서 고유각진동수를 구했다. 감쇠가 있을 때는 운동방정식의 특성근을 기준으로 부족 감쇠, 임계 감쇠, 과감쇠를 나눴다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mpadded width="+0.16em" lspace="0.10em"><mfrac><mi>k</mi><mi>m</mi></mfrac></mpadded></msqrt></mrow><annotation encoding="application/x-tex">\omega_0=\sqrt{k/m}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>강제 진동·공명</dt>
+                <dd>
+                  <p>외력이 주기적으로 작용할 때 정상상태의 진폭과 위상차가 구동 진동수에 따라 어떻게 달라지는지 비교했다. 복잡한 주기 외력은 푸리에 급수로 나눠 각 성분에 대한 응답을 더했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>변분법과 라그랑주 역학</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>변분과 오일러–라그랑주 방정식</dt>
+                <dd>
+                  <p>경로 전체를 입력으로 받는 범함수를 정의하고, 끝점을 고정한 채 경로를 조금 바꿨을 때의 변화를 구했다. 작용의 변분이 0이라는 조건에서 오일러–라그랑주 방정식을 얻었다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>U</mi><mo>,</mo><mspace width="1em"></mspace><mi>δ</mi><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L=T-U,\quad \delta S=0</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi mathvariant="normal">d</mi><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>i</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q_i}-\frac{\partial L}{\partial q_i}=0</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>일반화 좌표와 구속조건</dt>
+                <dd>
+                  <p>진자와 구속된 물체의 위치를 자유도만큼의 좌표로 표현하고, 운동에너지와 퍼텐셜 에너지로 운동방정식을 세웠다. 평형점 근처에서는 식을 선형화해 평형의 안정성과 작은 진동을 살펴봤다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>대칭성과 보존량</dt>
+                <dd>
+                  <p>라그랑지안에 직접 나타나지 않는 좌표에 대응하는 일반화 운동량이 보존됨을 확인했다. 공간 평행이동, 회전, 시간 평행이동의 대칭성을 각각 선운동량, 각운동량, 에너지 보존과 연결했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>중심력·결합 진동·해밀턴 역학</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>두 물체와 중심력 궤도</dt>
+                <dd>
+                  <p>두 물체의 운동을 질량중심 운동과 환산질량을 쓰는 상대 운동으로 나눴다. 각운동량이 만드는 항을 유효 퍼텐셜에 포함해 반지름 방향 운동을 분석하고, 역제곱 힘에서 궤도 모양과 에너지의 관계를 살펴봤다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>결합 진동과 정상 모드</dt>
+                <dd>
+                  <p>스프링으로 연결된 물체의 운동방정식을 행렬로 쓰고, 고유값과 고유벡터에서 정상 모드의 진동수와 운동 형태를 구했다. 초기 위치와 속도에 따른 전체 운동을 여러 정상 모드의 합으로 표현했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>위상공간과 푸아송 괄호</dt>
+                <dd>
+                  <p>일반화 좌표와 운동량으로 위상공간을 만들고, 해밀턴 방정식으로 두 변수의 시간 변화를 구했다. 푸아송 괄호를 이용해 시간에 명시적으로 의존하지 않는 물리량의 보존 여부를 확인했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mo>∂</mo><mi>H</mi></mrow><mrow><mo>∂</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mover accent="true"><mi>p</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mo>∂</mo><mi>H</mi></mrow><mrow><mo>∂</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\dot q_i=\frac{\partial H}{\partial p_i},\qquad\dot p_i=-\frac{\partial H}{\partial q_i}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </li>
+        </ul>
       </div>
     </article>
 
@@ -87,7 +384,96 @@
       <p class="note-back"><a href="./courses.html#2026년-1학기">← 학부 수업</a></p>
       <h1>회로이론</h1>
       <div class="note-content">
-        <p class="note-empty">아직 작성한 노트가 없습니다.</p>
+        <h2>배운 내용</h2>
+        <ul class="course-topics" role="list">
+          <li>
+            <h3>회로 소자와 저항 회로</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>전압·전류·전력의 부호</dt>
+                <dd>
+                  <p>전압과 전류의 기준 방향을 정하고, 수동 부호 규약으로 소자가 전력을 흡수하는지 공급하는지 판단했다. 독립·종속 전압원과 전류원을 구분하고 저항에는 옴의 법칙을 적용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><mi>i</mi><mi>R</mi><mo>,</mo><mspace width="1em"></mspace><mi>p</mi><mo>=</mo><mi>v</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">v=iR,\qquad p=vi</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>키르히호프 법칙과 저항 조합</dt>
+                <dd>
+                  <p>노드에서의 전류 합과 닫힌 경로에서의 전압 합을 각각 식으로 세웠다. 저항을 직렬 또는 병렬로 합치고, 같은 전류나 전압을 공유하는 조건에서 전압·전류 분배를 구했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>i</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_k i_k=0</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_k v_k=0</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>저항 회로의 해석과 등가 회로</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>노드 전압법과 메시 전류법</dt>
+                <dd>
+                  <p>기준 노드에 대한 전압을 미지수로 두는 방법과 각 메시의 전류를 미지수로 두는 방법을 비교했다. 두 노드 사이에 전압원이 있으면 슈퍼노드를, 인접한 두 메시에 전류원이 걸쳐 있으면 슈퍼메시를 사용했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전원 변환·테브난·노턴</dt>
+                <dd>
+                  <p>두 단자에서 본 회로를 전압원과 직렬 저항 또는 전류원과 병렬 저항으로 바꿨다. 개방 전압과 단락 전류를 계산하고, 종속 전원이 있는 회로에서는 시험 전원을 써서 등가저항을 구하는 방법을 다뤘다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>연산증폭기</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>음의 되먹임과 이상적 모델</dt>
+                <dd>
+                  <p>이상적인 연산증폭기가 음의 되먹임을 받으며 선형 영역에서 동작할 때 입력 전류가 0이고 두 입력 전압이 같다는 조건을 썼다. 이 조건과 노드 방정식으로 반전·비반전 증폭기의 이득을 계산했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>가산·차동·적분 회로</dt>
+                <dd>
+                  <p>입력 저항의 비율로 여러 신호에 서로 다른 가중치를 주는 가산증폭기와 두 입력의 차를 증폭하는 차동증폭기를 다뤘다. 피드백 경로에 커패시터를 넣은 이상적 적분기가 입력의 시간 적분을 출력하므로, 두 적분기를 직렬로 연결해 2계 방정식을 회로로 나타낼 수 있었다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>과도응답과 교류 정상상태</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>커패시터·인덕터와 RC·RL 응답</dt>
+                <dd>
+                  <p>커패시터 전압과 인덕터 전류의 연속성으로 스위칭 직후 초기값을 정했다. 전원을 제거했을 때의 자연응답과 계단응답을 구하고, RC와 RL 회로에서 시정수가 변화 속도를 어떻게 정하는지 비교했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>τ</mi><mtext>RC</mtext></msub><mo>=</mo><msub><mi>R</mi><mtext>eq</mtext></msub><mi>C</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>τ</mi><mtext>RL</mtext></msub><mo>=</mo><mfrac><mi>L</mi><msub><mi>R</mi><mtext>eq</mtext></msub></mfrac></mrow><annotation encoding="application/x-tex">\tau_{\mathrm{RC}}=R_{\mathrm{eq}}C,\qquad \tau_{\mathrm{RL}}=L/R_{\mathrm{eq}}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>RLC 회로와 감쇠</dt>
+                <dd>
+                  <p>직렬·병렬 RLC 회로에 키르히호프 법칙을 적용해 2계 미분방정식을 세웠다. 특성근에 따라 과감쇠, 임계감쇠, 부족감쇠를 나누고 초기 에너지와 입력에 따른 응답을 구했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>페이저·임피던스·어드미턴스</dt>
+                <dd>
+                  <p>같은 각주파수의 정현파를 크기와 위상을 가진 페이저로 표현했다. 저항, 인덕터, 커패시터를 복소 임피던스로 바꾸어 노드 전압법을 적용하고, 병렬 회로에서는 임피던스의 역수인 어드미턴스를 사용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>R</mi></msub><mo>=</mo><mi>R</mi><mo>,</mo><mspace width=".7em"></mspace><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi><mo>,</mo><mspace width=".7em"></mspace><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_R=R,\qquad Z_L=j\omega L,\qquad Z_C=\frac1{j\omega C}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </li>
+        </ul>
       </div>
     </article>
 
@@ -95,7 +481,92 @@
       <p class="note-back"><a href="./courses.html#2026년-1학기">← 학부 수업</a></p>
       <h1>공학기초수학1</h1>
       <div class="note-content">
-        <p class="note-empty">아직 작성한 노트가 없습니다.</p>
+        <h2>배운 내용</h2>
+        <ul class="course-topics" role="list">
+          <li>
+            <h3>1계·2계 상미분방정식</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>방향장과 1계 방정식</dt>
+                <dd>
+                  <p>방향장으로 해곡선의 기울기를 읽고, 초기조건이 주어졌을 때 어느 해를 선택하는지 확인했다. 변수분리형, 완전미분형, 1계 선형 방정식을 구분하고 선형 방정식에는 적분인자를 적용했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>동차 선형 방정식</dt>
+                <dd>
+                  <p>상수계수 2계 방정식의 특성근이 실근, 중근, 복소켤레근일 때 해의 형태를 구했다. 오일러–코시 방정식은 거듭제곱 형태의 해를 대입해 풀고, 론스키안으로 두 해의 선형독립을 확인했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>비동차 방정식과 진동</dt>
+                <dd>
+                  <p>동차해에 특수해를 더해 비동차 방정식의 일반해를 구성하고, 미정계수법과 매개변수변화법으로 특수해를 구했다. 질량–스프링 모형에서 감쇠와 외력이 자유 진동과 강제 진동에 미치는 영향을 비교했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>라플라스 변환과 연립방정식</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>초기값 문제와 라플라스 변환</dt>
+                <dd>
+                  <p>미분을 라플라스 변환하면 초기값이 포함된 대수식이 된다는 점을 이용해 초기값 문제를 풀었다. 단위계단함수와 디랙 델타로 뒤늦게 켜지는 입력과 짧은 충격을 표현하고, 합성곱과 변환의 곱을 연결했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ℒ</mi><mo>{</mo><msup><mi>f</mi><mo>′</mo></msup><mo>}</mo><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi>s</mi><mi>F</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\mathcal L\{f'\}(s)=sF(s)-f(0)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>연립방정식과 평형점</dt>
+                <dd>
+                  <p>연립 선형 미분방정식을 행렬로 표현하고 고유값과 고유벡터로 해의 시간 변화를 구했다. 비선형 계는 평형점에서 야코비 행렬로 선형화해 주변 해의 거동을 살펴봤다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>푸리에 해석과 편미분방정식</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>푸리에 급수와 변환</dt>
+                <dd>
+                  <p>삼각함수의 직교성을 써서 주기함수의 푸리에 계수를 구하고, 임의 주기에서도 같은 절차를 적용했다. 주기를 늘려 푸리에 적분으로 넘어가는 과정을 보고, 푸리에 변환과 사인·코사인 변환을 다뤘다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>열방정식과 경계조건</dt>
+                <dd>
+                  <p>열방정식에서 변수분리로 공간과 시간에 대한 식을 얻고, 초기 온도와 경계조건에 맞춰 모드의 계수를 정했다. 유한 구간에서는 푸리에 급수를, 무한 구간의 문제에서는 푸리에 적분과 변환을 적용했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mo>∂</mo><mi>u</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mi>α</mi><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo>∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial u}{\partial t}=\alpha\frac{\partial^2u}{\partial x^2}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>복소함수와 복소적분</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>복소수의 극형식과 해석성</dt>
+                <dd>
+                  <p>복소수를 크기와 편각으로 나타내고 오일러 공식을 이용해 지수함수와 삼각함수를 연결했다. 코시–리만 방정식으로 복소미분 가능성을 살펴보고, 복소로그의 편각이 여러 값을 가질 수 있음을 확인했다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><msub><mi>v</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">u_x=v_y,\qquad u_y=-v_x</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>복소 선적분과 코시 공식</dt>
+                <dd>
+                  <p>복소 평면의 경로를 매개변수로 나타내어 선적분을 계산했다. 코시의 적분정리로 해석함수의 폐곡선 적분을 다루고, 적분공식으로 경계 위의 함수값과 내부 함수값을 연결했다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+        </ul>
       </div>
     </article>
 
@@ -163,10 +634,10 @@
                 <dd>
                   <p>파울리 X는 계산 기저의 두 상태를 교환하고 Z는 1 상태의 위상 부호를 뒤집으며, 하다마드는 계산 기저를 플러스·마이너스 기저로 바꾼다. CNOT은 제어 큐비트 값이 1인 성분의 표적 큐비트만 반전시킨다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>b</mi><mo>&#x02295;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">X\lvert b\rangle=\lvert b\oplus1\rangle</annotation></semantics></math>
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo>&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>b</mi></msup><mo>&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">Z\lvert b\rangle=(-1)^b\lvert b\rangle</annotation></semantics></math>
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">H\lvert0\rangle=\lvert+\rangle</annotation></semantics></math>
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0007C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x02295;</mo><mi>b</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\mathrm{CNOT}\lvert a,b\rangle=\lvert a,a\oplus b\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo stretchy="false">&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>b</mi><mo>&#x02295;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">X\lvert b\rangle=\lvert b\oplus1\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo stretchy="false">&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mi>b</mi></msup><mo stretchy="false">&#x0007C;</mo><mi>b</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">Z\lvert b\rangle=(-1)^b\lvert b\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x0002B;</mo><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">H\lvert0\rangle=\lvert+\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo stretchy="false">&#x0007C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x02295;</mo><mi>b</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\mathrm{CNOT}\lvert a,b\rangle=\lvert a,a\oplus b\rangle</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -198,7 +669,7 @@
                 <dd>
                   <p>두 큐비트를 모두 0으로 준비하고 첫 큐비트에 하다마드를 적용해 두 성분의 중첩을 만들었다. 이어서 첫 큐비트를 제어로 CNOT을 걸어 00과 11이 함께 나타나는 얽힌 벨 상태를 얻었다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02297;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mo>&#x0007C;</mo><mn>11</mn><mi>&#x027E9;</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{CNOT}(H\otimes I)\lvert00\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02297;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><mn>11</mn><mi>&#x027E9;</mi></mrow><mrow><msqrt><mpadded width="+0.16em" lspace="0.10em"><mn>2</mn></mpadded></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{CNOT}(H\otimes I)\lvert00\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -207,7 +678,7 @@
                 <dd>
                   <p>벨 쌍을 미리 공유한 뒤, 송신자가 자기 큐비트에 네 파울리 연산 중 하나를 골라 두 고전 비트를 기록한다. 수신자는 전달받은 큐비트와 자기 큐비트를 함께 벨 기저로 측정해 어느 연산이 적용됐는지 구별한다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><msub><mi>&#x003B2;</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mi>a</mi></msup><msup><mi>Z</mi><mi>b</mi></msup><mo>&#x02297;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0007C;</mo><msup><mi>&#x003A6;</mi><mo>&#x0002B;</mo></msup><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\lvert\beta_{ab}\rangle=(X^a Z^b\otimes I)\lvert\Phi^+\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003B2;</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>X</mi><mi>a</mi></msup><msup><mi>Z</mi><mi>b</mi></msup><mo>&#x02297;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><msup><mi>&#x003A6;</mi><mo>&#x0002B;</mo></msup><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\lvert\beta_{ab}\rangle=(X^a Z^b\otimes I)\lvert\Phi^+\rangle</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -216,7 +687,7 @@
                 <dd>
                   <p>송신자가 전달할 큐비트와 공유 벨 쌍의 한쪽을 함께 측정하면 가능한 결과가 네 가지 나온다. 측정 결과 두 비트를 받은 수신자는 자기 큐비트에 해당하는 파울리 보정을 적용해 원래 상태를 복원한다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><msub><mi>&#x003C8;</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><msup><mi>X</mi><mi>b</mi></msup><msup><mi>Z</mi><mi>a</mi></msup><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>U</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msup><mi>Z</mi><mi>a</mi></msup><msup><mi>X</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">\lvert\psi_{ab}\rangle=X^b Z^a\lvert\psi\rangle,\qquad U_{\mathrm{corr}}=Z^a X^b</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003C8;</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mi>&#x027E9;</mi><mo>&#x0003D;</mo><msup><mi>X</mi><mi>b</mi></msup><msup><mi>Z</mi><mi>a</mi></msup><mo stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>U</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msup><mi>Z</mi><mi>a</mi></msup><msup><mi>X</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">\lvert\psi_{ab}\rangle=X^b Z^a\lvert\psi\rangle,\qquad U_{\mathrm{corr}}=Z^a X^b</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -225,7 +696,7 @@
                 <dd>
                   <p>논리 상태의 0과 1을 각각 000과 111로 부호화한다. 두 쌍의 패리티를 비교하면 어떤 한 큐비트가 뒤집혔는지 알아낼 수 있어, 논리 상태의 두 진폭을 직접 측정하지 않고 오류를 고쳤다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x003B1;</mi><mo>&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo>&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi><mi>&#x027FC;</mi><mi>&#x003B1;</mi><mo>&#x0007C;</mo><mn>000</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo>&#x0007C;</mo><mn>111</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\alpha\lvert0\rangle+\beta\lvert1\rangle\longmapsto\alpha\lvert000\rangle+\beta\lvert111\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x003B1;</mi><mo stretchy="false">&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi><mi>&#x027FC;</mi><mi>&#x003B1;</mi><mo stretchy="false">&#x0007C;</mo><mn>000</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x0007C;</mo><mn>111</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\alpha\lvert0\rangle+\beta\lvert1\rangle\longmapsto\alpha\lvert000\rangle+\beta\lvert111\rangle</annotation></semantics></math>
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mn>1</mn></msub><msub><mi>Z</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>Z</mi><mn>2</mn></msub><msub><mi>Z</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Z_1Z_2,\qquad Z_2Z_3</annotation></semantics></math>
                   </div>
                 </dd>
@@ -249,7 +720,7 @@
                 <dd>
                   <p>오라클의 표적 큐비트를 마이너스 상태로 두면 함수값을 더하는 연산이 입력 성분의 부호를 바꾼다. 표적 상태는 그대로 남고, 입력 레지스터의 상대위상에 함수 정보가 기록돼 다음 간섭 단계에 쓰인다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>f</mi></msub><mo>&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mo>&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo>&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mo>&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">U_f\lvert x\rangle\lvert-\rangle=(-1)^{f(x)}\lvert x\rangle\lvert-\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>f</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x02212;</mo><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">U_f\lvert x\rangle\lvert-\rangle=(-1)^{f(x)}\lvert x\rangle\lvert-\rangle</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -518,7 +989,7 @@
                 <dd>
                   <p>용수철처럼 복원력이 평형 위치로부터의 변위에 비례하면 단순 조화 운동이 나타난다. 위치를 사인이나 코사인 함수로 쓰고, 작은 각도에서 움직이는 진자에도 같은 형태를 적용했다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover><mi>x</mi><mo>&#x000A8;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mi>x</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003C9;</mi><mo>&#x0003D;</mo><msqrt><mrow><mi>k</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">m\ddot x=-kx,\qquad \omega=\sqrt{k/m}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>m</mi><mover><mi>x</mi><mo>&#x000A8;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>k</mi><mi>x</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003C9;</mi><mo>&#x0003D;</mo><msqrt><mpadded width="+0.16em" lspace="0.10em"><mrow><mi>k</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></mpadded></msqrt></mrow><annotation encoding="application/x-tex">m\ddot x=-kx,\qquad \omega=\sqrt{k/m}</annotation></semantics></math>
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C9;</mi><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="application/x-tex">x(t)=A\cos(\omega t+\phi)</annotation></semantics></math>
                   </div>
                 </dd>
@@ -721,7 +1192,7 @@
                 <dd>
                   <p>불균일한 자기장을 통과한 입자 빔이 두 갈래로 나뉘는 현상을 스핀 성분의 측정과 연결했다. 같은 방향으로 다시 측정할 때와 다른 방향으로 측정할 때의 결과가 어떻게 달라지는지 비교했다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>z</mi></msub><mo>&#x0007C;</mo><mi>&#x000B1;</mi><mi>z</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mfrac><mrow><mi>&#x0210F;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0007C;</mo><mi>&#x000B1;</mi><mi>z</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">S_z\lvert\pm z\rangle=\pm\frac{\hbar}{2}\lvert\pm z\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>z</mi></msub><mo stretchy="false">&#x0007C;</mo><mi>&#x000B1;</mi><mi>z</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mfrac><mrow><mi>&#x0210F;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><mi>&#x000B1;</mi><mi>z</mi><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">S_z\lvert\pm z\rangle=\pm\frac{\hbar}{2}\lvert\pm z\rangle</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -730,8 +1201,8 @@
                 <dd>
                   <p>상태 벡터를 켓으로, 그 켤레전치를 브라로 쓰고, 브라와 켓의 곱으로 상태 사이의 내적을 계산했다. 순서를 바꾼 외적은 연산자가 되며, 정규화한 상태의 외적을 그 방향으로의 정사영으로 해석했다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo>&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02020;</mi></msup></mrow><annotation encoding="application/x-tex">\langle\psi\rvert=(\lvert\psi\rangle)^\dagger</annotation></semantics></math>
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>&#x003C8;</mi></msub><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo>&#x0007C;</mo></mrow><annotation encoding="application/x-tex">P_\psi=\lvert\psi\rangle\langle\psi\rvert</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02020;</mi></msup></mrow><annotation encoding="application/x-tex">\langle\psi\rvert=(\lvert\psi\rangle)^\dagger</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>&#x003C8;</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mi>&#x027E8;</mi><mi>&#x003C8;</mi><mo stretchy="false">&#x0007C;</mo></mrow><annotation encoding="application/x-tex">P_\psi=\lvert\psi\rangle\langle\psi\rvert</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -749,7 +1220,7 @@
                 <dd>
                   <p>단일 큐비트의 전체 위상을 제거하고, 두 성분의 크기 비율과 상대위상으로 블로흐 구 위의 점을 정했다. 상대위상은 계산 기저의 확률을 유지하면서도 다른 기저에서의 간섭과 측정 확률을 바꿀 수 있다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>cos</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003D5;</mi></mrow></msup><mi>sin</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\lvert\psi\rangle=\cos\frac{\theta}{2}\lvert0\rangle+e^{i\phi}\sin\frac{\theta}{2}\lvert1\rangle</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>cos</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003D5;</mi></mrow></msup><mi>sin</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow><annotation encoding="application/x-tex">\lvert\psi\rangle=\cos\frac{\theta}{2}\lvert0\rangle+e^{i\phi}\sin\frac{\theta}{2}\lvert1\rangle</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -763,7 +1234,7 @@
                 <dd>
                   <p>송신자는 무작위로 비트와 편광 기저를 골라 네 편광 상태 중 하나를 준비한다. 수평·수직 편광과 두 대각 편광을 사용하면, 한 기저에서 확정된 상태를 다른 기저로 측정할 때 두 결과가 같은 확률로 나온다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><mi>&#x000B1;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x0007C;</mo><mi>H</mi><mi>&#x027E9;</mi><mi>&#x000B1;</mi><mo>&#x0007C;</mo><mi>V</mi><mi>&#x027E9;</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lvert\pm\rangle=\frac{\lvert H\rangle\pm\lvert V\rangle}{\sqrt2}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x0007C;</mo><mi>&#x000B1;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>H</mi><mi>&#x027E9;</mi><mi>&#x000B1;</mi><mo stretchy="false">&#x0007C;</mo><mi>V</mi><mi>&#x027E9;</mi></mrow><mrow><msqrt><mpadded width="+0.16em" lspace="0.10em"><mn>2</mn></mpadded></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lvert\pm\rangle=\frac{\lvert H\rangle\pm\lvert V\rangle}{\sqrt2}</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -786,7 +1257,7 @@
                 <dd>
                   <p>두 개별 큐비트의 상태를 결합할 때 텐서곱을 써서 두 큐비트의 계산 기저를 만들었다. 벨 상태는 독립적인 두 단일 큐비트 상태의 곱으로 분리할 수 없으며, 각 큐비트를 따로 측정하면 결과 사이에 상관관계가 나타난다.</p>
                   <div class="note-equations">
-                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>&#x0007C;</mo><msup><mi>&#x003A6;</mi><mo>&#x0002B;</mo></msup><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mo>&#x0007C;</mo><mn>11</mn><mi>&#x027E9;</mi></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lvert\Phi^+\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}</annotation></semantics></math>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">&#x0007C;</mo><msup><mi>&#x003A6;</mi><mo>&#x0002B;</mo></msup><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mn>00</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x0007C;</mo><mn>11</mn><mi>&#x027E9;</mi></mrow><mrow><msqrt><mpadded width="+0.16em" lspace="0.10em"><mn>2</mn></mpadded></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lvert\Phi^+\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
