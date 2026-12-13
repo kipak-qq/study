@@ -58,6 +58,24 @@
                   <p>입력 크기에 따라 반복문과 자료구조 연산이 몇 번 실행되는지 세었다. 같은 문제를 중첩 반복문으로 풀 때와 집합으로 한 번 순회할 때, 실행 시간과 추가 저장 공간이 어떻게 달라지는지 비교했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>첫 번째 중복이라는 말의 두 해석</dt>
+                <dd>
+                  <p>같은 값이 다시 나타난 순간을 기준으로 할 수도 있고, 두 번 이상 나온 값 중 처음 등장한 위치를 기준으로 할 수도 있다. 예를 들어 [2, 1, 1, 2]에서는 두 조건의 답이 각각 1과 2다. 기대 결과를 먼저 써 보면 구현을 시작하기 전에 이런 차이를 발견할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>손으로 추적하기와 불변식</dt>
+                <dd>
+                  <p>작은 입력에서 현재 인덱스, 지금까지 본 값, 임시 답을 한 줄씩 적으면 어느 단계에서 잘못된 상태가 생겼는지 드러난다. 반복 중에도 계속 성립해야 하는 조건을 정해 두면, 각 반복이 그 조건을 보존하는지와 마지막 상태가 왜 답인지 함께 설명할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>비교할 기준 구현</dt>
+                <dd>
+                  <p>복잡한 최적화가 필요한 문제에서는 작은 입력에서 가능한 답을 전부 검사하는 함수를 먼저 둘 수 있다. 새 구현을 빈 입력, 동점, 해가 없는 입력, 몇 가지 짧은 임의 입력에서 기준 구현과 비교하면 특정 사례만 맞는 프로그램을 걸러낼 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -93,6 +111,24 @@ def bfs_distances(graph, start):
                 distances[neighbor] = distances[node] + 1
                 queue.append(neighbor)
     return distances</code></pre>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>리스트의 끝과 앞을 바꾸는 비용</dt>
+                <dd>
+                  <p>리스트 끝에서 꺼내는 연산은 뒤에 있는 원소를 옮길 필요가 없지만 첫 원소를 제거하면 남은 원소의 인덱스를 당겨야 한다. 원형으로 순서를 돌리거나 매번 가장 오래 기다린 항목을 꺼내는 문제는 deque의 양쪽 끝 연산으로 표현할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>트리에서 깊이와 순회 시점</dt>
+                <dd>
+                  <p>같은 이진 트리도 현재 노드를 먼저 처리하느냐, 왼쪽을 다 방문한 뒤 처리하느냐에 따라 출력 순서가 달라진다. 깊이 문제가 주어지면 루트의 깊이를 0으로 정한 뒤, 자식으로 내려갈 때 깊이를 1씩 늘려 요청한 깊이의 노드만 셀 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>BFS 거리와 연결 요소의 방문 기록</dt>
+                <dd>
+                  <p>BFS는 시작점에서 가까운 층을 모두 처리하고 다음 층으로 넘어간다. 발견하는 즉시 방문 표시를 하면 한 정점이 큐에 여러 번 들어가는 일을 막고, 처음 기록한 거리를 유지할 수 있다. 연결 요소를 셀 때는 이 표시를 탐색을 시작하는 정점들 사이에서도 공유한다.</p>
                 </dd>
               </div>
             </dl>
@@ -131,6 +167,18 @@ def binary_search(values, target):
                   <p>배열을 절반으로 나눠 각각 정렬하고, 정렬된 두 배열의 앞 원소를 비교하며 병합했다. 재귀 트리에서 한 층의 병합 비용과 층수를 따로 세어 전체 시간복잡도를 구했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>이진 탐색의 구간 불변식</dt>
+                <dd>
+                  <p>왼쪽과 오른쪽 경계를 포함하는 방식이라면 답이 존재할 때 항상 그 닫힌 구간 안에 있다는 조건을 유지한다. 중앙값과 같지 않으면 중앙 인덱스까지 제외하므로 구간이 한 칸씩만 줄어들거나 길이 1에서 반복되는 문제를 막을 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>부분집합과 순열의 후보 수</dt>
+                <dd>
+                  <p>각 항목을 고르거나 고르지 않는 배낭의 경우와 모든 방문 순서를 바꾸는 경우는 후보 공간이 다르다. 후보마다 무게나 비용을 계산하는 시간까지 고려해야 하므로, 입력이 조금 늘어날 때 완전탐색이 얼마나 빨리 부담이 되는지 가늠할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -165,6 +213,18 @@ def dijkstra(graph, start):
                 distances[neighbor] = candidate
                 heappush(queue, (candidate, neighbor))
     return distances</code></pre>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>탐욕적 선택을 정당화하기</dt>
+                <dd>
+                  <p>회의가 가장 일찍 시작하는 순서가 아니라 가장 일찍 끝나는 순서가 남은 시간을 확보한다. 최적 일정의 첫 회의를 더 일찍 끝나는 선택으로 교체하더라도 이후 일정이 가능하다는 식으로 이유를 설명할 수 있다. 같은 논리가 성립하지 않는 동전 문제는 반례를 찾아 검사한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>다익스트라에서 큐의 오래된 거리</dt>
+                <dd>
+                  <p>어떤 정점까지 거리가 8로 발견된 뒤 3으로 개선되면 힙에는 두 항목이 남을 수 있다. 꺼낸 값이 현재 기록과 다르면 낡은 항목으로 보고 건너뛰며, 음의 간선이 없는 조건 아래 현재 가장 가까운 정점을 확정한다.</p>
                 </dd>
               </div>
             </dl>
@@ -217,6 +277,24 @@ def color_graph(graph, color_count):
     return colors if place(0) else None</code></pre>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>격자 DP의 시작점과 도달 불가 상태</dt>
+                <dd>
+                  <p>칸마다 경로 수를 저장하는 경우와 최소 비용을 저장하는 경우는 초기값부터 다르다. 시작 칸에만 가능한 경로를 1로 세고 벽은 0으로 둔다면, 최소 비용 표에서는 아직 닿지 못한 칸을 무한대로 두어 가능한 경로와 구분한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>벨만–포드의 간선 수 제한</dt>
+                <dd>
+                  <p>처음에는 간선을 하나도 쓰지 않는 출발점만 거리가 0이다. 한 번 갱신할 때 간선을 하나 더 쓸 수 있도록 생각하면, 음의 가중치가 들어와도 직전 단계의 최선과 새 경로를 비교하는 점화식으로 정리할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>그래프 색칠에서 가지치기</dt>
+                <dd>
+                  <p>모든 정점의 색을 정한 뒤 검증하면 앞에서 이미 이웃과 충돌한 후보에도 시간을 쓰게 된다. 정점 하나를 배정할 때마다 이웃을 검사하고 재귀 호출이 실패하면 배정을 되돌리면, 유효한 부분 배정만 다음 단계로 넘길 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
         </ul>
@@ -256,6 +334,33 @@ def color_graph(graph, color_count):
                   <p>이중슬릿에서는 두 경로의 위상차로 밝고 어두운 무늬를 구했고, 유한한 슬릿 폭이 간섭무늬에 회절 포락선을 만드는 과정도 살펴봤다. 푸리에 급수와 푸리에 변환으로 공간 성분을 분해한 뒤, 원거리 회절에서 개구의 모양과 관측되는 빛의 분포를 연결했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>파면과 파수벡터</dt>
+                <dd>
+                  <p>평면파에서는 위상이 일정한 점들이 평면을 이루고, 파수벡터가 그 면의 법선 방향을 가리킨다. 같은 매질 안에서는 파수 크기가 파장에 반비례하므로, 서로 다른 방향에서 오는 평면파의 간섭은 두 파수벡터의 차이로도 기술할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">k</mi><mo>⋅</mo><mi mathvariant="bold">r</mi><mo>−</mo><mi>ω</mi><mi>t</mi><mo>=</mo><mtext>constant</mtext></mrow><annotation encoding="application/x-tex">\mathbf k\cdot\mathbf r-\omega t=\text{constant}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>매질 경계에서 이어지는 위상</dt>
+                <dd>
+                  <p>경계면을 따라 이동해도 입사파와 반사·투과파의 위상이 서로 맞아야 한다. 따라서 표면과 나란한 파수 성분을 비교하면 반사와 굴절의 각도를 얻을 수 있다. 굴절률이 위치에 따라 연속적으로 바뀌면 광선이 여러 경계에서 조금씩 꺾이는 경우로 생각할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>이중슬릿과 단일슬릿의 역할</dt>
+                <dd>
+                  <p>슬릿 두 개 사이의 거리는 밝은 무늬의 간격을, 각 슬릿의 폭은 전체 세기를 감싸는 회절 포락선을 정한다. 두 빛의 위상차가 고정되어 있어도 편광이 서로 직교하면 간섭항이 사라지므로, 경로차와 편광을 함께 봐야 무늬를 설명할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>푸리에 폭과 원거리 회절</dt>
+                <dd>
+                  <p>공간에서 좁게 모인 파형은 여러 공간 주파수 성분을 필요로 한다. 원거리에서는 개구 함수의 푸리에 성분이 방향별 진폭으로 나타나기 때문에 입구를 좁히면 빛이 더 넓은 각도로 퍼지는 현상을 같은 원리로 읽을 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -288,6 +393,27 @@ def color_graph(graph, color_count):
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>정규화와 확률밀도</dt>
+                <dd>
+                  <p>파동함수는 부호나 위상을 가진 진폭이고, 위치의 확률밀도는 그 절댓값을 제곱한 양이다. 전체 구간의 적분이 1이 되게 상수를 정하고, 특정 구간에서 검출될 확률은 그 구간에 대해서만 적분한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi mathvariant="normal">∣</mi><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mtext> </mtext><mi mathvariant="normal">d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">P(a\le x\le b)=\int_a^b|\psi(x)|^2\,\mathrm dx</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>기댓값과 분산</dt>
+                <dd>
+                  <p>위치의 기댓값은 확률밀도의 가중평균이고, 운동량은 파동함수에 미분 연산자를 적용한 뒤 내적해 구한다. 여러 번 측정한 값의 퍼짐은 평균제곱과 평균의 제곱의 차이로 정리하며, 좁은 위치 분포에는 넓은 파수 성분이 필요하다는 점과 연결한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>우물의 에너지 간격과 정상상태</dt>
+                <dd>
+                  <p>우물의 폭이 작으면 경계조건 때문에 허용되는 가장 긴 파장도 짧아지고, 바닥상태 에너지가 높아진다. 한 에너지 고유상태는 시간이 지나면서 전체 위상만 바뀌어 위치 확률밀도가 일정하지만, 다른 에너지 상태를 더하면 상대위상이 시간에 따라 달라진다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -317,6 +443,30 @@ def color_graph(graph, color_count):
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>아인슈타인 고체의 상태 수</dt>
+                <dd>
+                  <p>에너지 양자를 점으로, 진동자 사이의 경계를 구분선으로 표시하면 분배 가능한 미시상태를 조합으로 셀 수 있다. 두 고체가 에너지를 교환하면 각 고체의 중복도를 곱해 해당 분배의 전체 중복도를 얻고, 이를 모든 분배에 대해 비교할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mi>N</mi><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mi>q</mi><mo>+</mo><mi>N</mi><mo>−</mo><mn>1</mn></mrow><mi>q</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(N,q)=\binom{q+N-1}{q}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>엔트로피의 기울기와 온도</dt>
+                <dd>
+                  <p>온도는 엔트로피의 크기 자체보다 에너지를 조금 더 주었을 때 엔트로피가 얼마나 늘어나는지와 관련된다. 고립된 두 계는 에너지 총합이 일정하므로, 전체 엔트로피가 최대인 점에서는 한쪽의 증가와 다른 쪽의 감소가 균형을 이룬다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><mo>=</mo><msub><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>S</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>E</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mrow><mi>V</mi><mo separator="true">,</mo><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\frac{1}{T}=\left(\frac{\partial S}{\partial E}\right)_{V,N}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>축퇴도와 속력 분포</dt>
+                <dd>
+                  <p>같은 에너지 값을 가진 상태가 여러 개라면 그 준위의 총확률에는 상태 개수도 반영해야 한다. 속도 공간에서도 같은 속력에 해당하는 점들이 구면을 이루므로, 한 방향 속도 성분의 가우스형 분포와 속력 전체의 분포는 모양이 다르다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -341,6 +491,18 @@ def color_graph(graph, color_count):
                 <dt>유도방출과 레이저</dt>
                 <dd>
                   <p>원자의 흡수, 자발방출, 유도방출을 구분하고, 들뜬 준위의 점유수를 높여야 유도방출로 빛을 증폭할 수 있음을 확인했다. 공진기가 모드를 선택하는 과정과 레이저의 결맞음, 좁은 스펙트럼, 높은 방향성을 연결했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>공동의 모드와 플랑크 분포</dt>
+                <dd>
+                  <p>공동에서는 경계조건을 만족하는 정상파만 허용되고, 진동수가 높아질수록 단위 진동수 구간 안의 모드가 많아진다. 한 모드의 평균 에너지가 고주파에서 양자화 때문에 작아지는 효과를 함께 넣으면 전체 스펙트럼의 최대점과 고주파 감소를 설명할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>콤프턴 이동과 레이저 문턱</dt>
+                <dd>
+                  <p>콤프턴 산란에서는 산란각이 커질수록 광자가 전자에 넘기는 에너지가 커져 파장이 길어진다. 레이저에서는 유도방출로 모드에 더해지는 광자와 공진기에서 빠져나가는 광자를 비교하며, 증폭이 손실을 넘는 지점이 발진 문턱이 된다.</p>
                 </dd>
               </div>
             </dl>
@@ -382,6 +544,27 @@ def color_graph(graph, color_count):
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>선형 독립인 해와 초기값</dt>
+                <dd>
+                  <p>2계 선형 동차 방정식의 일반해에는 서로 독립인 해 두 개가 필요하다. 함수값과 그 미분값을 한 점에서 주면 두 상수를 정할 수 있고, 론스키안으로 고른 두 해가 독립인지 확인할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>곡선 좌표에서 바뀌는 기저</dt>
+                <dd>
+                  <p>원통좌표에서 반지름 방향 단위벡터와 각도 방향 단위벡터는 방위각이 바뀔 때 함께 회전한다. 따라서 위치를 미분할 때는 좌표의 시간 변화에 더해 기저 자체의 변화도 계산하며, 이것이 속도와 가속도의 각도 관련 항으로 나타난다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>텐서 수축과 좌표 불변량</dt>
+                <dd>
+                  <p>위첨자와 아래첨자가 한 번씩 반복된 쌍에 대해 합하면 텐서의 차수가 줄어든다. 벡터의 성분은 좌표에 따라 달라져도 계량을 함께 써서 수축한 길이는 같은 공간에서 일정하다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∥</mo><mi>v</mi><msup><mo stretchy="false">∥</mo><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></munder><msub><mi>g</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mi>v</mi><mi>i</mi></msup><msup><mi>v</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">\lVert v\rVert^2=\sum_{i,j} g_{ij}v^i v^j</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -402,6 +585,18 @@ def color_graph(graph, color_count):
                   <p>미분방정식에 급수 형태의 해를 대입하고 같은 차수의 계수를 비교해 점화식을 구했다. 르장드르 방정식에서는 특정 매개변수에서 급수가 끝나 다항식 해를 얻는 과정을 살펴봤다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>완전·불완전 타원적분</dt>
+                <dd>
+                  <p>타원적분을 표준형으로 정리하면 적분 변수의 상한을 남겨둘 때와 끝까지 적분할 때를 구분할 수 있다. 매개변수가 0인 완전 타원적분의 경우 적분함수가 1이 되므로 결과가 사분원 각도인 π/2로 돌아간다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>급수의 짝수항과 홀수항</dt>
+                <dd>
+                  <p>점화식이 차수가 2만큼 다른 계수를 연결하면 짝수항과 홀수항이 서로 독립적으로 정해진다. 르장드르 방정식에서는 지표를 골랐을 때 한쪽 사슬의 계수가 어느 단계에서 0이 되어 유한한 차수의 다항식을 얻는다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -420,6 +615,18 @@ def color_graph(graph, color_count):
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><msub><mi>v</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">u_x=v_y,\qquad u_y=-v_x</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>경계조건이 고르는 모드</dt>
+                <dd>
+                  <p>변수분리로 얻는 후보 해 가운데 판의 양쪽에서 값이 0이거나 일정한 경계에 맞는 모드만 남긴다. 다른 한 변에서 온도 함수가 주어지면 그 함수를 급수로 전개해 모드별 계수를 정하고, 다시 더해 전체 분포를 구성한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>복소미분과 접근 방향</dt>
+                <dd>
+                  <p>실수 방향에서 구한 차분몫과 허수 방향에서 구한 차분몫이 다르면 그 점에서 복소미분이 존재할 수 없다. 예를 들어 켤레복소수 함수는 두 방향에서 다른 값이 나오며, 이 비교를 성분으로 풀어 쓰면 코시–리만 조건이 된다.</p>
                 </dd>
               </div>
             </dl>
@@ -461,6 +668,18 @@ void loop() {
                   <p>버튼의 입력을 디지털 값으로 읽고, 접점이 움직이는 순간 하나의 누름이 여러 번의 변화처럼 보이는 바운싱 문제를 살펴봤다. 입력이 일정 시간 안정됐을 때 한 번만 처리하고, 공통 애노드와 공통 캐소드 RGB LED의 구동 방향을 비교했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>출력 핀과 전류 제한</dt>
+                <dd>
+                  <p>LED가 켜지는지 확인할 때는 코드에서 핀의 모드를 출력으로 정했는지부터 본다. 회로에서는 LED의 극성과 저항의 직렬 연결을 확인하고, 같은 HIGH 신호를 넣어도 전류 제한 저항의 값에 따라 밝기가 달라지는 이유를 전압 강하로 설명할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>스위치의 안정된 상태 읽기</dt>
+                <dd>
+                  <p>스위치를 열었을 때 입력이 확정되려면 입력 핀이 기준 전압에 연결되어 있어야 한다. 디바운싱에서는 입력이 바뀐 시간을 기록하고 짧은 시간 안의 연속적인 변화를 걸러내어, 한 번 누를 때 한 번만 상태가 전환되게 할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -484,6 +703,24 @@ void loop() {
                   <p>HD44780 계열 LCD의 핀 역할을 확인하고 LiquidCrystal 라이브러리로 문자와 카운터를 표시했다. 센서값을 표시할 때 갱신 위치를 지정해 필요한 부분만 다시 쓰는 방법도 익혔다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>듀티비와 평균 출력</dt>
+                <dd>
+                  <p>PWM은 HIGH와 LOW의 전환을 유지하면서 주기 중 HIGH가 차지하는 비율을 조절한다. 주기가 충분히 짧으면 LED의 밝기처럼 느리게 반응하는 출력은 각 펄스보다 시간 평균에 더 가깝게 보인다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>두 작업의 타이밍을 분리하기</dt>
+                <dd>
+                  <p>LED를 깜박이게 하는 동안 센서도 계속 읽으려면 기다리는 대신 두 작업의 마지막 실행 시각을 따로 저장한다. 현재 시각에서 각각의 시각을 뺀 값이 해당 주기를 넘었을 때만 실행하면, 서로 다른 간격으로 갱신하는 작업이 한 루프 안에서 공존할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>센서 기준값과 표시 갱신</dt>
+                <dd>
+                  <p>ADC의 최대 숫자가 나타내는 전압은 기준전압과 분해능으로 정해지기 때문에 숫자 자체와 온도나 밝기를 구분해야 한다. 문자 LCD에서는 고정된 설명과 변하는 숫자의 자리를 나눠 필요한 필드만 갱신하면 이전 값의 글자가 남는 문제를 줄일 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -499,6 +736,18 @@ void loop() {
                 <dt>FDM 3D 프린팅</dt>
                 <dd>
                   <p>모델을 슬라이서로 층별 경로로 바꾼 뒤 필라멘트를 쌓아 부품을 제작하는 흐름을 봤다. 적층 방향과 공차, 서포트가 부품 강도와 조립성에 미치는 영향을 비교했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>치수 변경에 견디는 모델</dt>
+                <dd>
+                  <p>스케치에 평행 관계, 길이, 중심 위치를 구속조건으로 지정해 두면 치수가 바뀌어도 어떤 기하 관계를 유지할지 정할 수 있다. 해석에서는 하중과 고정 위치를 실제 조립 상태에 가깝게 주고, 결과의 큰 변형이나 응력 집중을 다음 설계 변경에 활용한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>적층 방향과 조립 공차</dt>
+                <dd>
+                  <p>FDM 부품은 같은 재료라도 층을 가로지르는 방향과 층이 벌어지는 방향에서 강도가 다를 수 있다. 결합부는 모델상 크기가 딱 같아도 실제 출력물의 치수가 달라 끼워지지 않을 수 있으므로 방향, 공차와 맞춤을 함께 고려한다.</p>
                 </dd>
               </div>
             </dl>
@@ -539,6 +788,21 @@ void loop() {
                   <p>파울리·하다마드·위상 게이트와 제어 게이트를 회로의 유니터리로 읽는 법을 익혔다. 제어 연산에 보조 큐비트가 필요할 때는 중간 계산을 되돌려 작업 공간을 비우는 방법을 다뤘다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>복합계의 순수성과 부분계의 혼합성</dt>
+                <dd>
+                  <p>두 큐비트 전체가 하나의 벨 상태로 완전히 정해져 있어도, 한 큐비트만 보면 두 계산 기저가 같은 확률로 나온다. 부분추적으로 반대편 정보를 없애면 한 큐비트의 밀도 행렬이 단위행렬의 절반이 되며, 전체가 순수하다는 사실과 양립한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>A</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">Tr</mi><mo>⁡</mo></mrow><mi>B</mi></msub><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">∣</mo><msup><mi mathvariant="normal">Φ</mi><mo>+</mo></msup><mo stretchy="false">⟩</mo><mo stretchy="false">⟨</mo><msup><mi mathvariant="normal">Φ</mi><mo>+</mo></msup><mo stretchy="false">∣</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mfrac><mi>I</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\rho_A=\operatorname{Tr}_B\bigl(\lvert\Phi^+\rangle\langle\Phi^+\rvert\bigr)=\frac{I}{2}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>보조 큐비트와 언컴퓨트</dt>
+                <dd>
+                  <p>가역 회로는 출력을 얻는 과정에서 중간값도 보존하므로, 작업 레지스터를 그대로 두면 결과 레지스터와 얽힐 수 있다. 필요한 결과를 다른 레지스터에 남긴 뒤 중간 계산을 역순으로 적용하면 작업 레지스터를 처음 상태로 되돌릴 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -571,6 +835,33 @@ void loop() {
                   <p>여러 항의 합으로 된 해밀토니안의 시간 발전을 각 항의 짧은 시간 발전을 곱한 것으로 근사했다. 비가환 항이 곱 공식의 오차를 만드는 이유를 보고, 모의 시간 발전과 위상 추정으로 에너지를 구하는 과정을 살펴봤다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>위상 추정에서 읽는 값</dt>
+                <dd>
+                  <p>제어 유니터리의 여러 거듭제곱을 적용하면 고유상태의 위상이 보조 레지스터마다 다른 배수로 쌓인다. 역양자 푸리에 변환은 위상 패턴을 계산 기저의 정수로 옮기며, 보조 큐비트 수에 따라 표현할 수 있는 위상의 해상도가 달라진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>주기 찾기에서 인수분해까지</dt>
+                <dd>
+                  <p>모듈러 곱셈을 반복할 때 처음 값으로 돌아오는 횟수가 위수다. 측정된 위상에서 연분수로 위수 후보를 찾은 뒤 실제로 모듈러 거듭제곱이 1이 되는지 검증하고, 적절한 짝수 위수에 대해 최대공약수를 계산해 인수를 얻는다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>그로버 반복 횟수와 성공률</dt>
+                <dd>
+                  <p>균등 중첩을 정답 부분과 오답 부분의 두 성분으로 나누면, 오라클과 확산 연산을 한 번씩 적용할 때마다 상태벡터가 정답 쪽으로 같은 각도만큼 회전한다. 반복을 지나치게 많이 하면 정답 방향을 지나쳐 성공 확률이 다시 낮아질 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>곱 공식에서 비가환 항의 오차</dt>
+                <dd>
+                  <p>서로 교환하는 해밀토니안 성분은 각각의 시간 발전을 곱해도 정확하다. 교환하지 않는 경우에는 시간 간격을 짧게 쪼개 각 구간에서 두 연산을 적용하며, 간격과 반복 수를 조절해 근사 오차를 줄인다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo><mi>t</mi></mrow></msup><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><msup><mrow><mo fence="true">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>A</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi>r</mi></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>B</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi>r</mi></mrow></msup><mo fence="true">)</mo></mrow><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">e^{-i(A+B)t}=\lim_{r\to\infty}\left(e^{-iAt/r}e^{-iBt/r}\right)^r</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -597,6 +888,33 @@ void loop() {
                   <p>고전 선형 부호의 패리티 검사를 출발점으로 X형 검사와 Z형 검사를 구성하는 CSS 방식을 배웠다. 표면 부호에서는 국소 검사로 얻은 신드롬으로부터 검출 지점을 연결하고, 복구가 논리 연산에 미치는 영향을 따졌다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>채널의 크라우스 조건과 잡음 모델</dt>
+                <dd>
+                  <p>각 크라우스 연산자는 환경에서 일어날 수 있는 경우가 계에 미치는 효과를 나타낸다. 모든 결과를 합했을 때 확률이 1로 유지되어야 하므로 완비 조건을 확인하며, 비트 반전에서는 그대로 남는 경우와 X 오류가 생기는 경우를 확률로 섞는다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>K</mi><mi>k</mi><mo>†</mo></msubsup><msub><mi>K</mi><mi>k</mi></msub><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">\sum_k K_k^\dagger K_k=I</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>추적거리와 측정에 의한 구별</dt>
+                <dd>
+                  <p>두 상태를 동일한 확률로 준비했다고 할 때 추적거리가 크면 최적 측정으로 두 준비를 더 잘 구별할 수 있다. 순수상태라도 직교하지 않으면 완벽히 구별할 수 없고, 잡음 채널을 적용해 정보를 잃으면 추적거리로 나타낸 구별 가능성은 커지지 않는다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>안정자 측정과 논리 연산</dt>
+                <dd>
+                  <p>여러 물리 상태의 중첩을 논리 상태로 저장할 때 안정자 측정은 두 논리 기저 중 어느 것인지 읽지 않고 오류의 패리티를 확인한다. 관측된 신드롬이 같아도 여러 물리 오류가 가능하며, 그 차이가 안정자인지 논리 연산인지에 따라 복구 결과가 달라진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>표면 부호에서 경로와 복구</dt>
+                <dd>
+                  <p>오류가 연속된 경로를 이루면 내부에서는 패리티 변화가 상쇄되고 끝점이나 경계에서 검출 표시가 생긴다. 디코더는 표시들을 설명하는 복구 경로를 선택하고, 실제 오류 경로와 복구 경로를 합친 것이 논리 연산에 해당하는지 따진다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -617,6 +935,21 @@ void loop() {
                   <p>입력과 출력 사이의 상호정보량을 입력분포에 대해 최대화해 고전 채널의 용량을 구했다. 양자 상태에 고전 기호를 부호화하는 경우에는 측정으로 꺼낼 수 있는 정보량에 홀레보 한계가 적용됨을 봤다.</p>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></munder><mi>I</mi><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">;</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C=\max_{p(x)} I(X;Y)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전형집합과 압축률</dt>
+                <dd>
+                  <p>독립적으로 반복되는 정보원에서 긴 기호열은 대부분 기호의 등장 비율이 원래 분포와 비슷한 집합에 속한다. 그 집합에 짧은 번호를 부여하면 전체 기호열을 모두 같은 길이로 표시할 때보다 평균적으로 적은 비트를 써도 복원 오류를 작게 할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>이진 대칭 채널의 두 극한</dt>
+                <dd>
+                  <p>비트가 전혀 바뀌지 않는 채널에서는 한 번 사용할 때 비트 하나를 전달할 수 있다. 반전 확률이 절반이면 출력은 입력과 무관해 정보가 전달되지 않으며, 이 두 경우는 용량 식에서도 바로 확인된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C=1-h_2(p)</annotation></semantics></math>
                   </div>
                 </dd>
               </div>
@@ -656,6 +989,27 @@ void loop() {
                   <p>충돌과 질량중심 운동에 선운동량 보존을 적용하고, 외부 토크와 각운동량의 변화를 연결했다. 보존력이 한 일은 경로에 무관하다는 점을 이용해 퍼텐셜 에너지를 정의하고 운동 범위를 구했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>극좌표 가속도와 원운동</dt>
+                <dd>
+                  <p>반지름과 각도가 같이 변하는 운동에서는 위치를 미분할 때 반지름 성분뿐 아니라 방향 단위벡터도 바뀐다. 반지름이 일정하고 각속도만 일정한 원운동으로 조건을 줄이면 각도 방향 가속도는 사라지고 중심 방향 성분만 남는다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>r</mi></msub><mo>=</mo><mover accent="true"><mi>r</mi><mo>¨</mo></mover><mo>−</mo><mi>r</mi><msup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"/><msub><mi>a</mi><mi>θ</mi></msub><mo>=</mo><mi>r</mi><mover accent="true"><mi>θ</mi><mo>¨</mo></mover><mo>+</mo><mn>2</mn><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mover accent="true"><mi>θ</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">a_r=\ddot r-r\dot\theta^2,\qquad a_\theta=r\ddot\theta+2\dot r\dot\theta</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>선형 저항과 종단속도</dt>
+                <dd>
+                  <p>아래쪽을 양으로 잡으면 자유낙하 중 중력은 속력을 늘리고 저항은 속력에 비례해 반대 방향으로 작용한다. 두 힘의 크기가 같아지는 속도가 종단속도이며, 질량과 저항 계수에 따라 그 값에 가까워지는 시간도 달라진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>외부 토크와 각운동량</dt>
+                <dd>
+                  <p>한 입자에 대한 토크와 각운동량을 쓸 때는 같은 기준점을 사용해야 한다. 중심력처럼 힘이 위치벡터와 나란한 경우에는 그 기준점에 대한 토크가 0이어서 궤도의 각운동량이 보존된다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -674,6 +1028,18 @@ void loop() {
                 <dt>강제 진동·공명</dt>
                 <dd>
                   <p>외력이 주기적으로 작용할 때 정상상태의 진폭과 위상차가 구동 진동수에 따라 어떻게 달라지는지 비교했다. 복잡한 주기 외력은 푸리에 급수로 나눠 각 성분에 대한 응답을 더했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>감쇠에 따른 세 가지 시간 응답</dt>
+                <dd>
+                  <p>감쇠가 약하면 평형점을 여러 번 지나며 진폭이 줄고, 감쇠가 강하면 해가 서로 다른 두 지수함수의 합으로 나타난다. 두 특성근이 일치하는 임계감쇠에서는 독립인 해를 만들기 위해 한 항에 시간 인자가 붙는다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>구동 진동수와 위상차</dt>
+                <dd>
+                  <p>주기적 외력에 대한 해에는 초기조건에 따른 과도항과 외력의 주기를 따라가는 정상항이 함께 있다. 시간이 충분히 지나 과도항이 줄면 구동 진동수를 바꾸어 정상 진폭의 최대와 힘에 대한 응답의 위상차를 비교할 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -703,6 +1069,24 @@ void loop() {
                   <p>라그랑지안에 직접 나타나지 않는 좌표에 대응하는 일반화 운동량이 보존됨을 확인했다. 공간 평행이동, 회전, 시간 평행이동의 대칭성을 각각 선운동량, 각운동량, 에너지 보존과 연결했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>고정된 끝점과 작용의 변분</dt>
+                <dd>
+                  <p>끝점이 고정된 후보 경로에 작은 변화를 더하면 내부의 경로만 변한다. 작용의 1차 변화를 부분적분으로 정리할 때 경계항이 없어지고, 임의의 경로 변화에 곱해진 항이 0이어야 한다는 조건이 오일러–라그랑주 방정식이다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>구속조건으로 줄어드는 좌표 수</dt>
+                <dd>
+                  <p>평면 진자의 추 위치는 두 성분으로 쓸 수 있지만 줄의 길이가 고정되면 각도 하나로 정할 수 있다. 그 각도로 운동에너지와 중력 퍼텐셜을 나타내면 장력을 따로 미지수로 쓰지 않고 운동방정식을 구할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>순환좌표와 일반화 운동량</dt>
+                <dd>
+                  <p>라그랑지안에 어떤 좌표가 직접 나타나지 않으면 그 좌표에 대한 편미분이 0이다. 따라서 그 좌표에 대응하는 일반화 운동량은 일정하며, 극좌표의 각도에 독립적인 중심력 문제에서 이것이 각운동량 보존으로 나타난다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -727,6 +1111,27 @@ void loop() {
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mo>∂</mo><mi>H</mi></mrow><mrow><mo>∂</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mover accent="true"><mi>p</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mo>∂</mo><mi>H</mi></mrow><mrow><mo>∂</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\dot q_i=\frac{\partial H}{\partial p_i},\qquad\dot p_i=-\frac{\partial H}{\partial q_i}</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>유효 퍼텐셜과 궤도의 전환점</dt>
+                <dd>
+                  <p>중심력 운동은 각운동량이 일정하므로 반지름 방향만 남겨 분석할 수 있다. 유효 퍼텐셜과 전체 에너지가 같은 곳에서는 반지름 방향 속도가 0이며, 에너지 곡선이 허용하는 구간을 보고 안쪽·바깥쪽 전환점을 판단한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mi>U</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><msup><mi mathvariant="normal">ℓ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>μ</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">U_{\mathrm{eff}}(r)=U(r)+\frac{\ell^2}{2\mu r^2}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>정상 모드의 운동 모양</dt>
+                <dd>
+                  <p>같은 질량 두 개를 스프링으로 연결하면 함께 움직이는 모드와 반대 방향으로 움직이는 모드를 비교할 수 있다. 상대 변위에 따라 연결 스프링이 늘어나는 정도가 달라져 모드별 진동수가 다르고, 주어진 초기 운동은 두 모드의 선형결합으로 표현한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>해밀토니안 변수와 시간 변화</dt>
+                <dd>
+                  <p>속도 대신 일반화 운동량을 독립변수로 잡으면 한 자유도마다 좌표와 운동량의 1계 방정식이 생긴다. 푸아송 괄호를 이용하면 어떤 물리량의 시간 변화를 해밀토니안과의 관계로 쓰고, 명시적 시간 의존성이 없는 경우 보존 여부를 확인할 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -763,6 +1168,18 @@ void loop() {
 endmodule</code></pre>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>진리표에서 곱의 합과 합의 곱</dt>
+                <dd>
+                  <p>진리표에서 출력이 1인 행마다 입력 조합을 하나의 곱항으로 만들고 그 항들을 OR로 연결하면 표준 곱의 합이 된다. 출력이 0인 행을 기준으로 한 표준 합의 곱도 만들 수 있어서, 같은 논리를 게이트 수나 연결 방식에 맞춰 다시 표현할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>상태 레지스터와 다음 상태 논리</dt>
+                <dd>
+                  <p>플립플롭은 클록 경계에서 값을 저장하고, 클록 사이에는 조합 논리가 현재 상태와 입력으로 다음 값을 계산한다. Verilog에서 이 두 부분을 분리해 작성하면 계산이 즉시 반영되는 신호인지 클록에 맞춰 저장되는 신호인지 구분할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -784,6 +1201,24 @@ endmodule</code></pre>
                 <dt>파이프라인과 해저드</dt>
                 <dd>
                   <p>인출·해독·실행·메모리 접근·쓰기의 다섯 단계를 겹쳐 처리할 때 처리량이 늘어나는 과정을 봤다. 데이터 의존성에는 포워딩과 정지를, 분기에는 제어 흐름이 확정될 때까지의 처리 방법을 적용했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>보수 표현과 오버플로</dt>
+                <dd>
+                  <p>부호 있는 정수는 같은 비트 패턴이라도 부호 없는 해석과 값이 달라진다. 두 양수 또는 두 음수를 더했을 때 결과 부호가 바뀌면 2의 보수의 표현 범위를 벗어난 것으로, 최상위 자리 밖으로 올림이 생겼는지만 보는 조건과 다르다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>명령어별 데이터 경로와 제어 신호</dt>
+                <dd>
+                  <p>로드의 경우 ALU가 베이스 주소와 오프셋을 더하고, 메모리에서 읽은 값이 레지스터로 돌아온다. 분기에서는 레지스터 값을 비교하고 조건이 맞으면 분기 목표 주소를 택하므로, 같은 하드웨어 블록을 서로 다른 제어 신호 조합으로 사용한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>포워딩과 정지가 필요한 경우</dt>
+                <dd>
+                  <p>앞 명령어의 연산 결과가 아직 레지스터에 쓰이지 않아도 파이프라인 내부에서 전달하면 다음 명령어가 사용할 수 있다. 다만 메모리 읽기 결과가 다음 명령어의 실행 시점보다 늦게 나오면 포워딩 전에 필요한 만큼 파이프라인을 정지해야 한다.</p>
                 </dd>
               </div>
             </dl>
@@ -810,6 +1245,27 @@ endmodule</code></pre>
                 <dt>DRAM과 가상 메모리</dt>
                 <dd>
                   <p>DRAM을 주기억장치로 쓰는 계층을 보고, 여러 프로그램이 하나의 물리 메모리를 공유하는 상황을 분석했다. 가상 주소를 페이지 단위로 물리 주소에 대응시키면 프로그램마다 독립된 주소 공간을 제공할 수 있음을 확인했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>캐시 주소의 태그·인덱스·오프셋</dt>
+                <dd>
+                  <p>주소의 오프셋은 블록 안의 바이트를 찾고, 인덱스는 검색할 캐시 집합을 정한다. 집합 안에 같은 인덱스를 가진 여러 메모리 블록이 올 수 있으므로 태그를 비교해 지금 필요한 블록이 들어 있는지 판단한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>적중률과 평균 접근시간</dt>
+                <dd>
+                  <p>적중 비율이 비슷해도 미스가 났을 때 추가로 드는 시간이 길면 전체 접근 시간이 늘어난다. 블록 크기를 키우면 인접한 데이터를 가져오는 데 유리하지만 전송량과 캐시 내의 블록 수가 바뀌므로 성능은 여러 조건을 함께 봐야 한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><mi>r</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mtext> </mtext><msub><mi>T</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mtext> </mtext><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{\mathrm{avg}}=T_{\mathrm{hit}}+r_{\mathrm{miss}}\,T_{\mathrm{miss\ penalty}}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>가상 페이지와 주소 변환</dt>
+                <dd>
+                  <p>가상 주소를 페이지 번호와 페이지 안의 위치로 나누면, 페이지 테이블을 통해 번호 부분을 물리 프레임 번호로 바꿀 수 있다. 같은 가상 주소라도 프로그램마다 페이지 테이블이 달라 다른 물리 위치를 가리킬 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -846,6 +1302,18 @@ endmodule</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>수동 부호 규약과 전력의 해석</dt>
+                <dd>
+                  <p>전류 기준 화살표가 전압의 양의 단자로 들어가게 그리면 전압과 전류의 곱이 양수인 소자는 전력을 흡수한다. 반대 방향으로 그렸어도 계산값의 부호를 기준에 맞춰 읽으면 어떤 소자가 전력을 공급하는지 확인할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전압·전류 분배의 적용 조건</dt>
+                <dd>
+                  <p>전압분배는 저항에 같은 전류가 흐르는 직렬 연결에, 전류분배는 각 가지의 양단 전압이 같은 병렬 연결에 적용한다. 분배점에 부하를 추가하면 원래 회로의 조건이 바뀌므로 부하까지 포함한 등가저항을 먼저 계산해야 한다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -863,6 +1331,21 @@ endmodule</code></pre>
                   <p>두 단자에서 본 회로를 전압원과 직렬 저항 또는 전류원과 병렬 저항으로 바꿨다. 개방 전압과 단락 전류를 계산하고, 종속 전원이 있는 회로에서는 시험 전원을 써서 등가저항을 구하는 방법을 다뤘다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>슈퍼노드와 슈퍼메시의 제약식</dt>
+                <dd>
+                  <p>두 비기준 노드 사이에 이상적 전압원이 있으면 전압원을 포함한 둘레에 KCL을 쓰고, 두 노드 전압의 차이를 별도의 식으로 둔다. 공통 가지에 전류원이 있는 두 메시에서는 바깥 경로의 KVL과 두 메시 전류 차이에 대한 제약식으로 같은 역할을 나눠 맡긴다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>종속 전원이 남는 회로의 등가저항</dt>
+                <dd>
+                  <p>독립 전원은 0으로 만들 수 있지만 종속 전원은 제어변수와의 관계를 유지해야 한다. 단자에 시험 전압 또는 시험 전류를 가하고 다른 양을 구하면, 나머지 회로 전체가 그 단자에서 보이는 저항을 얻는다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>v</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>i</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">R_{\mathrm{eq}}=\frac{v_{\mathrm{test}}}{i_{\mathrm{test}}}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -878,6 +1361,21 @@ endmodule</code></pre>
                 <dt>가산·차동·적분 회로</dt>
                 <dd>
                   <p>입력 저항의 비율로 여러 신호에 서로 다른 가중치를 주는 가산증폭기와 두 입력의 차를 증폭하는 차동증폭기를 다뤘다. 피드백 경로에 커패시터를 넣은 이상적 적분기가 입력의 시간 적분을 출력하므로, 두 적분기를 직렬로 연결해 2계 방정식을 회로로 나타낼 수 있었다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>가상 접지와 반전 증폭</dt>
+                <dd>
+                  <p>비반전 입력을 접지한 반전 증폭기는 선형 음의 되먹임 조건에서 반전 입력 전압도 거의 0이다. 입력으로 들어온 전류가 이상적인 증폭기 입력으로 흐르지 않으므로 피드백 저항으로 빠져나가고, 이 전류 관계에서 저항 비를 구한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>v</mi><mi>o</mi></msub><msub><mi>v</mi><mi>i</mi></msub></mfrac><mo>=</mo><mo>−</mo><mfrac><msub><mi>R</mi><mi>f</mi></msub><msub><mi>R</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{v_o}{v_i}=-\frac{R_f}{R_{\mathrm{in}}}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>적분기의 저장과 초기 전압</dt>
+                <dd>
+                  <p>되먹임 커패시터에 흐르는 전류를 전압 변화율로 표현하면 출력은 입력의 적분에 비례한다. 스위치를 연결하기 전에 커패시터가 이미 충전돼 있다면 출력은 그 초기값에서 시작하므로 적분상수를 함께 고려해야 한다.</p>
                 </dd>
               </div>
             </dl>
@@ -907,6 +1405,27 @@ endmodule</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>R</mi></msub><mo>=</mo><mi>R</mi><mo>,</mo><mspace width=".7em"></mspace><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi><mo>,</mo><mspace width=".7em"></mspace><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_R=R,\qquad Z_L=j\omega L,\qquad Z_C=\frac1{j\omega C}</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>스위칭 직전·직후·충분히 지난 상태</dt>
+                <dd>
+                  <p>스위칭 직전의 정상상태부터 계산한 뒤 커패시터 전압 또는 인덕터 전류의 연속 조건을 적용한다. 충분히 지난 뒤의 직류 정상상태와 시정수를 별도로 구하면 초기값과 최종값 사이의 변화를 지수함수로 표현할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>+</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mi>x</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">x(t)=x(\infty)+\bigl[x(0^+)-x(\infty)\bigr]e^{-t/\tau}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>RLC 응답의 특성근</dt>
+                <dd>
+                  <p>두 저장 소자가 있는 회로의 자유응답에서는 초기 에너지뿐 아니라 두 특성근의 위치가 모양을 정한다. 서로 다른 실근이면 지수항 두 개, 중근이면 시간 인자를 포함한 항, 켤레복소근이면 진폭이 줄어드는 진동으로 나타난다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>임피던스의 크기와 위상</dt>
+                <dd>
+                  <p>유도성 소자의 전압은 전류보다 위상이 앞서고, 용량성 소자에서는 전압 위상이 뒤진다. 페이저 영역에서는 이 위상차까지 포함한 복소수를 계산한 뒤 크기와 위상으로 결과를 읽고 시간 영역의 정현파로 되돌린다.</p>
                 </dd>
               </div>
             </dl>
@@ -942,6 +1461,27 @@ endmodule</code></pre>
                   <p>동차해에 특수해를 더해 비동차 방정식의 일반해를 구성하고, 미정계수법과 매개변수변화법으로 특수해를 구했다. 질량–스프링 모형에서 감쇠와 외력이 자유 진동과 강제 진동에 미치는 영향을 비교했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>완전미분형과 퍼텐셜 함수</dt>
+                <dd>
+                  <p>미분형의 두 계수가 한 함수의 두 편미분이면 해를 그 함수의 등위곡선으로 표현할 수 있다. 어느 조건에서 완전미분형인지 교차 편미분을 비교하고, 한쪽을 적분할 때 남는 미지의 함수를 다른 조건으로 결정한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>적분인자와 1계 선형식</dt>
+                <dd>
+                  <p>계수가 일정하지 않은 1계 선형 방정식은 특정 함수를 양변에 곱하면 좌변이 곱의 미분으로 바뀐다. 좌변을 적분해 일반해를 얻고, 초기값이 있으면 남아 있는 적분상수를 정한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>y</mi><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>μ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>∫</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y&#x27;+p(x)y=q(x),\qquad \mu(x)=e^{\int p(x)\,\mathrm dx}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>미정계수법에서 겹치는 특수해</dt>
+                <dd>
+                  <p>우변이 지수나 삼각함수일 때는 그와 같은 형태의 특수해를 가정한 뒤 계수를 맞출 수 있다. 후보가 이미 동차해에 들어 있으면 미분연산자를 적용했을 때 사라지므로, 필요한 차수만큼 독립변수를 곱해 형태를 바꾼다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -960,6 +1500,18 @@ endmodule</code></pre>
                 <dt>연립방정식과 평형점</dt>
                 <dd>
                   <p>연립 선형 미분방정식을 행렬로 표현하고 고유값과 고유벡터로 해의 시간 변화를 구했다. 비선형 계는 평형점에서 야코비 행렬로 선형화해 주변 해의 거동을 살펴봤다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>지연 입력과 충격의 변환</dt>
+                <dd>
+                  <p>단위계단함수로 특정 시각 이후에만 켜지는 힘을 표시하고, 이동 정리를 이용해 지연 시간을 지수 인자로 옮긴다. 같은 틀에서 짧은 충격은 디랙 델타로 표현하며, 입력의 세기와 시간을 변환 영역의 식에 반영한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>고유값과 평형점 근처의 운동</dt>
+                <dd>
+                  <p>연립 1계 선형식에서 고유벡터 방향을 잡으면 각 모드의 변화를 고유값에 따른 지수형으로 해석할 수 있다. 비선형 계도 평형점 가까이에서는 야코비 행렬로 근사하고, 모드가 시간이 지나며 작아지는지 커지는지를 비교한다.</p>
                 </dd>
               </div>
             </dl>
@@ -982,6 +1534,18 @@ endmodule</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>대칭성을 이용한 푸리에 계수</dt>
+                <dd>
+                  <p>짝함수에서는 사인 계수가, 홀함수에서는 코사인 계수와 평균항이 사라진다. 적분 구간과 주기를 맞추고 이 대칭성을 활용하면 남은 계수만 계산해 원함수를 재구성할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>열방정식의 공간 모드와 시간 감쇠</dt>
+                <dd>
+                  <p>양 끝에서 온도를 고정한 1차원 막대는 경계조건을 만족하는 사인 모드로 초기 온도를 전개할 수 있다. 시간에 따른 지수 감쇠율은 모드 번호가 클수록 커져, 초기 분포의 빠르게 변하는 부분이 먼저 평탄해진다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1000,6 +1564,21 @@ endmodule</code></pre>
                 <dt>복소 선적분과 코시 공식</dt>
                 <dd>
                   <p>복소 평면의 경로를 매개변수로 나타내어 선적분을 계산했다. 코시의 적분정리로 해석함수의 폐곡선 적분을 다루고, 적분공식으로 경계 위의 함수값과 내부 함수값을 연결했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>복소로그와 편각의 분기</dt>
+                <dd>
+                  <p>같은 복소수라도 편각에 한 바퀴를 더하거나 빼면 나타내는 점은 같다. 그래서 로그의 허수부가 여러 값을 가질 수 있고, 연속해서 하나의 값을 선택하려면 편각의 범위나 정의역을 정해야 한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>코시 공식에서 경계와 내부</dt>
+                <dd>
+                  <p>닫힌 곡선 안에서 해석적인 함수는 경계에서의 값으로 내부 한 점의 값을 알아낼 수 있다. 이때 적분 경로의 방향과 구하려는 점이 경계 안에 있는지가 조건이며, 어느 특이점을 둘러싸는지에 따라 경로를 바꾸는 계산이 가능하다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow></mfrac><msub><mo>∮</mo><mi>C</mi></msub><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><mrow><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></mfrac><mtext> </mtext><mi mathvariant="normal">d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">f(z_0)=\frac{1}{2\pi i}\oint_C\frac{f(z)}{z-z_0}\,\mathrm dz</annotation></semantics></math>
+                  </div>
                 </dd>
               </div>
             </dl>
@@ -1035,6 +1614,24 @@ endmodule</code></pre>
                   <p>데카르트곱의 순서쌍을 이용해 관계를 표현하고, 각 입력에 출력이 하나씩 대응하는 관계를 함수로 정의했다. 수열을 인덱스의 함수로 나타내고, 관계가 가진 대칭성과 추이성 같은 성질을 따로 확인했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>조건명제와 대우</dt>
+                <dd>
+                  <p>조건명제는 가정이 참이고 결론이 거짓일 때에만 거짓이다. 가정과 결론의 순서를 바꾼 역은 원래 명제와 다를 수 있지만, 두 명제를 부정해 순서를 바꾼 대우는 원래 조건명제와 진리값이 같다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>한정기호의 순서와 반례</dt>
+                <dd>
+                  <p>모든 입력에 대해 어떤 출력이 존재한다는 말은 입력마다 다른 출력을 허용한다. 어떤 출력 하나가 모든 입력에 맞는다는 주장과는 순서가 달라 의미가 다르며, 보편명제를 반박할 때는 조건을 만족하고 결론을 어기는 입력 하나를 찾으면 된다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>관계에서 동치류로</dt>
+                <dd>
+                  <p>반사적이고 대칭적이며 추이적인 관계는 원소들을 서로 겹치지 않는 동치류로 묶는다. 같은 분류에 속한 원소끼리를 관계로 연결하는 것과, 관계를 먼저 정해 그 관계로 분할을 만드는 것이 서로 대응한다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1064,6 +1661,27 @@ return largest</code></pre>
                   <p>여러 단계의 선택을 조합할 때 단계별 경우의 수를 곱하고, 서로 겹치지 않는 경우는 더해서 셌다. 더 많은 대상을 더 적은 범주에 배분하면 한 범주에 둘 이상이 모일 수밖에 없다는 원리로 존재를 보였다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>반복문에서 유지되는 조건</dt>
+                <dd>
+                  <p>세 수의 최댓값을 구하는 예제에서는 비교할 때마다 지금까지 처리한 수 중 가장 큰 값이 변수에 들어 있어야 한다. 시작 단계에서 이 조건을 만들고 다음 비교가 조건을 보존함을 확인하면 반복을 마쳤을 때 얻는 값이 왜 전체 최댓값인지 설명할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>유클리드 호제법의 나머지</dt>
+                <dd>
+                  <p>큰 수를 작은 수로 나눈 뒤 작은 수와 나머지로 바꿔도 두 수의 공약수는 변하지 않는다. 이 성질을 반복해서 나머지가 0이 되는 단계에 이르면, 그 직전 나눗셈의 제수가 최대공약수로 남는다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>gcd</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>gcd</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>a</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>b</mi><mo stretchy="false">)</mo><mspace width="2em"/><mo stretchy="false">(</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gcd(a,b)=\gcd(b,a\bmod b)\qquad(b&gt;0)</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>순서가 있는 선택과 없는 선택</dt>
+                <dd>
+                  <p>서로 다른 대상에서 몇 개를 골라 배치하는 문제에서는 같은 원소를 골랐더라도 순서가 바뀌면 경우가 달라질 수 있다. 고른 대상만 중요하면 같은 선택의 내부 순서를 모두 센 만큼 나누고, 제한이 많을 때는 여집합을 세는 방법도 비교할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1085,6 +1703,24 @@ return largest</code></pre>
                 <dt>트리와 유일한 경로</dt>
                 <dd>
                   <p>트리에서는 두 정점을 잇는 단순 경로가 유일하다는 성질을 연결성과 순환의 부재로 설명했다. 루트를 정하면 부모·자식과 부분트리의 관계를 기준으로 같은 구조를 계층적으로 읽을 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>점화식이 같아도 달라지는 수열</dt>
+                <dd>
+                  <p>같은 점화식을 쓰더라도 시작 항을 다르게 두면 전혀 다른 수열이 만들어질 수 있다. 앞선 두 항을 참조하는 규칙에는 보통 시작값 두 개가 필요하다는 점을 확인하고, 규칙과 시작 조건을 함께 써야 같은 문제를 재현할 수 있음을 정리했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>오일러 경로와 차수</dt>
+                <dd>
+                  <p>다리마다 한 번씩 지나는 경로에서는 중간 정점에 들어온 횟수와 나간 횟수가 짝을 이룬다. 출발점과 도착점만 이 균형에서 예외가 될 수 있으므로, 정점 차수가 홀수인 곳이 몇 개인지 세면 가능한 경로를 판별하는 조건을 얻는다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>트리에서 간선 하나를 더하거나 지우기</dt>
+                <dd>
+                  <p>트리의 두 정점 사이는 유일한 경로로 이어져 있다. 그 사이에 간선을 추가하면 기존 경로와 새 간선이 순환을 만들고, 원래 간선 하나를 제거하면 연결이 끊기므로, 트리가 연결성을 유지하는 데 필요한 최소 간선 구조라는 점을 확인했다.</p>
                 </dd>
               </div>
             </dl>
@@ -1118,6 +1754,24 @@ return largest</code></pre>
                 <dt>튜플과 딕셔너리</dt>
                 <dd>
                   <p>좌표처럼 순서가 있는 값은 튜플로 묶고, 이름으로 값을 찾을 때는 딕셔너리의 키와 값을 사용했다. 딕셔너리에 항목을 추가하거나 값을 갱신한 뒤, <code>items()</code>로 키와 값을 함께 순회했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>정수 나눗셈과 자료형 변환</dt>
+                <dd>
+                  <p>일반 나눗셈은 실숫값을 반환하고, 몫과 나머지를 따로 계산하면 반복되는 묶음이나 남는 양을 표현할 수 있다. 숫자처럼 보이는 문자열도 계산 전에 정수나 실수로 변환해야 하며, 같은 덧셈 기호가 자료형에 따라 이어 붙이기를 할 수도 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>슬라이스의 끝 인덱스</dt>
+                <dd>
+                  <p>슬라이스는 시작 위치를 포함하고 끝 위치를 제외한다. 이 규칙으로 앞부분과 뒷부분을 같은 인덱스에서 나누면 원소가 겹치거나 빠지지 않으며, 음수 인덱스를 사용해 뒤에서부터 접근하는 경우도 같은 원리로 확인할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>리스트의 참조와 복사</dt>
+                <dd>
+                  <p>리스트를 다른 변수에 그대로 대입하면 두 이름이 같은 객체를 가리킨다. 따라서 한쪽에서 원소를 바꾼 결과가 다른 이름에서도 보이고, 독립적인 목록이 필요하면 슬라이스나 복사 메서드로 사본을 만들어야 한다.</p>
                 </dd>
               </div>
             </dl>
@@ -1158,6 +1812,24 @@ print(parse_score("85"))        # 85
 print(parse_score("결석"))      # None</code></pre>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>반복 횟수와 종료 조건</dt>
+                <dd>
+                  <p>시작과 끝이 정해진 범위를 모두 순회할 때와 특정 조건이 바뀔 때까지 기다릴 때의 반복 구조를 구분한다. 특히 while문에서는 매 회차에 조건을 판단하는 값이 실제로 달라지고 종료 지점에 닿는지 작은 입력으로 따라가며 확인할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>반환값으로 다음 계산 연결하기</dt>
+                <dd>
+                  <p>함수는 계산을 수행한 뒤 결과를 호출한 부분에 넘길 수 있고, 그 결과를 다시 다른 함수의 인자로 줄 수도 있다. 화면에만 출력을 남기는 함수는 반환값을 이용한 후속 계산에 연결되지 않으므로, 계산과 사용자 출력을 서로 다른 위치에 두면 재사용하기 쉽다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>예상 가능한 예외의 범위</dt>
+                <dd>
+                  <p>사용자가 숫자 대신 다른 글자를 입력하는 것과 파일 자체가 존재하지 않는 것은 발생하는 예외 종류가 다르다. 변환이나 파일 읽기처럼 실패가 예상되는 부분에만 예외 처리를 적용하면, 다른 곳에서 생긴 오류까지 숨기는 일을 줄일 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1173,6 +1845,18 @@ print(parse_score("결석"))      # None</code></pre>
                 <dt>Git과 GitHub</dt>
                 <dd>
                   <p>작업 파일의 변경 사항을 스테이징에 올리고 커밋해 변경 이력을 기록했다. 로컬과 원격 저장소를 구분하고, GitHub 저장소에 변경을 올리거나 가져오는 흐름을 다뤘다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>작업 디렉터리와 파일 경로</dt>
+                <dd>
+                  <p>터미널에서 실행한 프로그램은 현재 작업 디렉터리를 기준으로 상대 경로를 찾는다. 에디터에서 열었던 파일이 터미널에서 발견되지 않으면 파일의 이름뿐 아니라 어느 폴더에서 파이썬을 실행했는지 확인할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>스테이징과 커밋의 차이</dt>
+                <dd>
+                  <p>실습에서 파일을 저장한 상태, 다음 커밋에 넣을 상태, 이력에 기록된 상태를 나눠 보면 Git의 동작을 이해하기 쉽다. 어떤 파일이 변경되었고 실제로 어떤 줄이 기록 대상인지 확인한 뒤 커밋하면 관련 없는 수정까지 한 번에 올리는 일을 줄일 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -1207,6 +1891,18 @@ first = Counter()
 second = Counter()
 first.increment()
 print(first.value, second.value)  # 1 0</code></pre>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>파일을 줄 단위로 처리하기</dt>
+                <dd>
+                  <p>텍스트 파일은 파일 객체를 반복해 한 줄씩 읽을 수 있고, 줄 끝의 줄바꿈 문자는 필요한 곳에서 제거한다. 같은 파일을 여러 환경에서 읽을 때 문자 인코딩을 명시하면 한글 자료의 읽기와 쓰기 결과를 일관되게 확인할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>클래스의 상태와 메서드</dt>
+                <dd>
+                  <p>인스턴스 변수는 객체가 만들어질 때 별도로 초기화되므로 같은 클래스에서 만든 객체마다 다른 값을 가질 수 있다. 메서드는 해당 객체의 상태를 읽거나 바꾸고, 호출할 때 지정한 객체가 메서드 안의 self에 해당한다.</p>
                 </dd>
               </div>
             </dl>
@@ -1258,6 +1954,24 @@ assert abs(residual(root)) &lt; 1e-10
 print(f"{root:.6f}")  # 0.739085</code></pre>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>배열 모양과 축 선택</dt>
+                <dd>
+                  <p>행과 열에 서로 다른 의미가 있다면 모양을 먼저 확인하고 어느 축을 따라 계산할지 정해야 한다. 예를 들어 행이 관측이고 열이 센서인 표에서 열별 평균을 구하면 각 센서의 평균값이 하나씩 남으며, 행별로 평균을 내면 관측마다 값이 하나씩 남는다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>샘플 개수와 그래프의 모양</dt>
+                <dd>
+                  <p>같은 함수도 x좌표를 몇 점만 찍어 연결하면 실제 곡선이 각져 보일 수 있다. NumPy에서 원하는 구간을 일정한 간격으로 나누고 2차원 그래프에는 두 축을, 공간 곡선에는 세 좌표를 대응시켜 자료가 무엇을 나타내는지 표시한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>근삿값의 잔차와 반복 정지</dt>
+                <dd>
+                  <p>근을 계산하는 함수가 수를 반환해도 그 값을 원래 함수에 넣어 0에 얼마나 가까운지 확인해야 한다. 이분법은 부호가 다른 두 끝점을 갱신하며 구간을 줄이는 반면, 뉴턴법은 도함수로 이동량을 계산하므로 시작점과 기울기에 따라 다른 결과를 얻을 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
         </ul>
@@ -1302,6 +2016,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>같은 출력을 내는 논리식</dt>
+                <dd>
+                  <p>불 대수의 식을 입력값마다 계산해 진리표를 만들면 다른 모양의 논리식이 같은 함수를 나타내는지 확인할 수 있다. 예를 들어 드모르간 법칙은 부정이 걸린 AND를 두 입력을 각각 부정한 OR로 바꾸므로, 필요한 게이트 종류를 조정할 때 사용할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>정보가 사라지는 게이트와 역연산</dt>
+                <dd>
+                  <p>AND처럼 여러 입력이 같은 값으로 가는 함수는 출력만 남겼을 때 입력을 복원할 수 없다. 가역 계산에서는 입력을 보존할 선이나 새 출력을 저장할 선을 두고, 전체 비트열을 보면 동작 전후가 일대일로 대응하게 구성한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>제어 조건으로 보는 토폴리와 프레드킨</dt>
+                <dd>
+                  <p>토폴리는 두 제어 비트가 1일 때 표적의 값을 바꾸고, 프레드킨은 제어 비트가 1일 때 두 표적을 교환한다. 제어 값이 그대로 남기 때문에 같은 게이트를 한 번 더 적용하면 처음 비트열로 돌아가며, 가역성도 진리표에서 확인할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1335,6 +2067,30 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟨</mo><mi>ψ</mi><mo form="infix" stretchy="false" lspace="0.16em" rspace="0.16em">∣</mo><mi>ϕ</mi><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟩</mo></mrow><mo>=</mo><msup><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟨</mo><mi>ψ</mi><mo form="infix" stretchy="false" lspace="0.16em" rspace="0.16em">∣</mo><mi>ϕ</mi><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟩</mo></mrow><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\langle\psi\mid\phi\rangle=\bigl(\langle\psi\mid\phi\rangle\bigr)^2</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>파울리 게이트를 기저별로 읽기</dt>
+                <dd>
+                  <p>계산 기저에서는 X가 두 기저를 교환하고 Z는 1 상태에 부호를 붙인다. 플러스·마이너스 기저에서는 역할이 달라지므로, 어떤 게이트가 측정 결과를 바꾸는지 판단하려면 상태를 표현하고 읽는 기저부터 맞춰야 한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>제어 게이트와 중첩</dt>
+                <dd>
+                  <p>CNOT의 정의는 제어 비트가 0인 성분과 1인 성분에 각각 적용할 수 있다. 제어선이 두 기저의 중첩이면 각 성분이 서로 다른 표적 상태로 가서, 결과가 두 큐비트 상태의 곱으로 분리되지 않을 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>블로흐 구의 회전축과 위상</dt>
+                <dd>
+                  <p>두 연산이 전체 위상만큼 다를 때는 같은 한 큐비트 측정 통계를 낸다. 따라서 파울리 게이트와 π 회전의 관계를 볼 때, 행렬의 등식에는 위상 인자가 들어가더라도 블로흐 구에서는 두 작용을 같은 회전으로 읽을 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>복제 불가 정리의 내적 조건</dt>
+                <dd>
+                  <p>하나의 유니터리가 두 입력을 모두 그대로 복제한다면 변환 전후의 내적이 보존되어야 한다. 출력에는 같은 상태가 두 번 들어 있어 내적이 곱으로 바뀌므로, 두 상태가 직교하거나 같은 상태를 나타내는 경우 외에는 두 조건을 동시에 만족시킬 수 없다.</p>
                 </dd>
               </div>
             </dl>
@@ -1379,6 +2135,30 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>계산 기저에서 보는 벨 상태 준비</dt>
+                <dd>
+                  <p>첫 큐비트에 하다마드를 적용하면 두 입력 성분이 같은 크기로 생긴다. CNOT은 그중 제어가 1인 성분의 표적만 뒤집으므로, 두 큐비트를 같은 기저로 읽으면 같은 비트가 나오되 각 큐비트만 놓고 보면 두 값이 모두 가능하다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>초고밀도 부호화의 두 고전 비트</dt>
+                <dd>
+                  <p>공유한 벨 상태 한쪽에 어떤 파울리 연산을 골랐는지에 따라 전체가 서로 직교하는 네 상태 중 하나가 된다. 받는 쪽에서는 두 큐비트를 함께 벨 기저로 구별해 두 비트를 읽으며, 공유 얽힘이 준비되어 있다는 조건이 필요하다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>텔레포테이션에서 측정과 보정</dt>
+                <dd>
+                  <p>송신자가 벨 측정 결과를 얻으면 수신자의 상태에는 그 결과에 대응하는 파울리 오차가 붙은 형태가 남는다. 어떤 보정을 적용할지 두 고전 비트로 전달받아야 하며, 그 정보를 사용해야 원래 입력 상태와 같은 상태를 복원할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>패리티 측정이 공개하는 정보</dt>
+                <dd>
+                  <p>3큐비트 반복 부호에서 각각의 큐비트 값을 모두 읽으면 논리 상태의 중첩을 유지할 수 없다. 이웃한 두 큐비트가 같은지만 측정하면 논리 0과 1을 직접 구분하지 않으면서도, 단일 비트 반전이 생긴 위치를 패리티 패턴으로 찾을 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1400,6 +2180,18 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>f</mi></msub><mspace width="0.12em"></mspace><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>x</mi><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟩</mo></mrow><mspace width="0.12em"></mspace><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mo lspace="0em" rspace="0em">−</mo><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟩</mo></mrow><mo>=</mo><msup><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mrow><mo form="prefix" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow><mrow><mi>f</mi><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>x</mi><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></mrow></msup><mspace width="0.12em"></mspace><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mi>x</mi><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟩</mo></mrow><mspace width="0.12em"></mspace><mrow><mo form="prefix" fence="true" stretchy="false" lspace="0em" rspace="0em">|</mo><mo lspace="0em" rspace="0em">−</mo><mo form="postfix" fence="true" stretchy="false" lspace="0em" rspace="0em">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">U_f\lvert x\rangle\lvert-\rangle=(-1)^{f(x)}\lvert x\rangle\lvert-\rangle</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>오라클이 가역적인 이유</dt>
+                <dd>
+                  <p>함숫값을 바로 출력 비트에 덮어쓰면 원래 출력 비트의 값이 없어질 수 있다. 대신 표적에 함숫값을 XOR하면 입력을 보존하면서 같은 오라클을 두 번 적용해 원래 표적으로 되돌릴 수 있기 때문에 회로의 가역성을 유지한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>도이치–조사에서 0 문자열 진폭</dt>
+                <dd>
+                  <p>마지막 하다마드 뒤 모든 비트가 0인 성분은 함수가 0인 입력과 1인 입력의 위상 부호를 한데 더한 결과다. 모든 부호가 같으면 이 성분만 남고, 두 부호가 같은 수로 나타나면 해당 진폭이 상쇄되어 0 문자열을 얻지 않는다.</p>
                 </dd>
               </div>
             </dl>
@@ -1446,6 +2238,27 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>배반과 독립의 차이</dt>
+                <dd>
+                  <p>두 사건이 배반이면 동시에 일어날 수 없으므로 교집합 확률이 0이다. 반면 독립은 한 사건의 발생을 알아도 다른 사건의 확률이 변하지 않는 관계이므로, 두 사건의 확률이 모두 양수라면 배반 사건은 독립일 수 없다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>분포함수와 구간 확률</dt>
+                <dd>
+                  <p>누적분포함수는 정한 값 이하의 확률을 모아 보여준다. 두 지점의 누적확률을 빼면 사이 구간의 확률을 얻고, 이산형에서는 점에서 함수가 점프하는 크기가 그 값의 확률을 나타낸다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>포아송 사건 수와 지수 대기시간</dt>
+                <dd>
+                  <p>평균 발생률이 일정한 포아송 과정에서 주어진 길이의 시간 동안 일어난 사건 수는 포아송분포를 따른다. 다음 사건까지의 시간이 특정 시간보다 길다는 사건은 그때까지 사건이 하나도 없다는 뜻이므로, 같은 발생률에서 지수분포의 꼬리확률과 연결된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>N</mi><mi>t</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(T&gt;t)=P(N_t=0)=e^{-\lambda t}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1489,6 +2302,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>균등분포의 정보량</dt>
+                <dd>
+                  <p>가능한 기호들이 모두 같은 확률로 나오면 어느 기호가 나왔든 그 놀라움은 같다. 예를 들어 공정한 한 비트의 두 값은 같은 정보량을 제공하지만, 한 값이 자주 나오도록 치우친 경우에는 평균 정보량이 줄어들어 압축 여지가 생긴다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>조건부 엔트로피의 가중평균</dt>
+                <dd>
+                  <p>조건부 엔트로피는 관측된 값에 따른 불확실성을 먼저 각각 구해, 그 값이 발생할 확률을 가중치로 더한 양이다. 관측값이 입력에 관한 정보를 거의 주지 않는 채널에서는 평균적으로 불확실성이 거의 줄지 않고 상호정보량도 작게 나온다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>이진 대칭 채널에서 부호화율</dt>
+                <dd>
+                  <p>비트가 독립적으로 뒤집히는 채널에서는 메시지 비트 수를 전송 비트 수로 나눈 부호화율과 오류 확률을 함께 본다. 같은 반전 확률에서도 부호가 더 긴 블록을 쓰고 적절한 부호화율을 고르면 낮은 복원 오류를 목표로 할 수 있다는 점을 채널 용량과 연결했다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
         </ul>
@@ -1522,6 +2353,18 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>내적과 외적의 기하</dt>
+                <dd>
+                  <p>두 벡터의 내적으로 방향이 얼마나 나란한지 비교하고, 외적으로 두 벡터가 만드는 평행사변형의 넓이와 면의 법선 방향을 구할 수 있다. 공간 직선과 평면에서는 이 성질을 이용해 주어진 방향이 평면에 나란한지 수직인지 판단한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>속도와 곡률의 구분</dt>
+                <dd>
+                  <p>같은 궤적도 매개변수에 따라 이동 속도를 다르게 표현할 수 있다. 호의 길이는 속도를 시간에 대해 적분하지만, 곡률은 경로를 따라 단위 접선 방향이 얼마나 빨리 바뀌는지로 정해져 같은 곡선의 휨을 비교하는 데 쓴다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1551,6 +2394,27 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>경로에 따라 달라지는 극한</dt>
+                <dd>
+                  <p>두 변수 함수에서 x축과 y축을 따라 같은 값이 나왔더라도 다른 경로에서 값이 달라질 수 있다. 서로 다른 두 경로에서 다른 극한을 찾으면 극한이 존재하지 않음은 보일 수 있지만, 극한의 존재를 보이려면 모든 접근을 다룰 수 있는 부등식이나 다른 방법이 필요하다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>접평면과 일차 근사</dt>
+                <dd>
+                  <p>미분 가능한 점 근처에서는 두 입력을 조금 바꾸었을 때 함수값의 변화량이 각 편미분과 입력 변화량의 곱의 합으로 근사된다. 이때 접평면의 두 기울기가 편미분이고, 근사의 정확성은 주어진 점에서 얼마나 멀어지는지에 달려 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>x</mi><mo separator="true">,</mo><mi>b</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>y</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>f</mi><mi>x</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">f(a+\Delta x,b+\Delta y)\approx f(a,b)+f_x(a,b)\Delta x+f_y(a,b)\Delta y</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>제약이 있는 극값 후보 비교</dt>
+                <dd>
+                  <p>라그랑주 승수식이 성립하는 점은 제약 곡선을 따라 움직일 때 일차 변화가 없는 후보점이다. 후보를 찾은 뒤에는 실제 제약식을 만족하는지와 함수값을 비교하고, 정의역에 경계가 있으면 경계에서도 값을 따로 확인해야 한다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1578,6 +2442,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∬</mo><mrow><mi mathvariant="normal">∂</mi><mi>V</mi></mrow></msub><mi mathvariant="bold">F</mi><mo>⋅</mo><mi mathvariant="bold">n</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>S</mi><mo>=</mo><msub><mo>∭</mo><mi>V</mi></msub><mi mathvariant="normal">∇</mi><mo>⋅</mo><mi mathvariant="bold">F</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\iint_{\partial V}\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint_V\nabla\cdot\mathbf F\,\mathrm dV</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>반복적분의 영역 그리기</dt>
+                <dd>
+                  <p>적분 범위는 주어진 영역을 어느 방향으로 자르느냐에 따라 달라진다. 먼저 경계곡선을 그려 안쪽 적분이 시작하고 끝나는 위치를 읽으면, 순서를 바꿀 때 다른 경계식이나 여러 적분 구간이 필요한 이유가 명확해진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>선적분의 방향과 경로 독립성</dt>
+                <dd>
+                  <p>벡터장에 대한 선적분에서는 경로 방향을 뒤집으면 미소변위 방향이 바뀌어 부호도 반대가 된다. 퍼텐셜이 있는 보존장에서는 시작점과 끝점으로 결과가 정해져, 같은 점으로 돌아오는 폐곡선의 선적분은 0이다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>그린·스토크스·발산 정리의 방향</dt>
+                <dd>
+                  <p>그린과 스토크스 정리는 경계의 순환을 내부의 회전과 연결하므로 경계 방향과 법선 방향을 맞춰야 한다. 발산 정리는 닫힌 곡면을 통과하는 순유량을 부피 안의 발산으로 계산하며, 이때 법선은 바깥쪽으로 잡는다.</p>
                 </dd>
               </div>
             </dl>
@@ -1619,6 +2501,27 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <p>전류를 단위 시간당 지나가는 전하량으로 정의하고, 저항과 전력으로 회로 소자의 동작을 설명했다. 복잡한 직류 회로에는 키르히호프의 전류·전압 법칙을 적용해 전류의 크기와 방향을 구했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>여러 점전하의 전기장 합성</dt>
+                <dd>
+                  <p>전기장은 방향이 있는 양이므로 전하별 크기부터 단순히 더하면 안 된다. 관측점에서 각 전하가 만드는 장을 성분으로 나눈 뒤 더하고, 대칭 배치에서는 서로 상쇄되는 성분을 먼저 찾아 계산을 줄일 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전위와 축전기 에너지</dt>
+                <dd>
+                  <p>전위는 스칼라이므로 여러 전하의 기여를 각 위치에서 부호를 붙여 더한다. 축전기를 충전하는 동안 전압은 전하량과 함께 커지므로, 마지막 전압을 전 구간에 곱하는 대신 충전 과정의 일을 적분해 저장 에너지를 구한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><msup><mi>Q</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>C</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>V</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">U=\frac{Q^2}{2C}=\frac12 C(\Delta V)^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>직류 회로 계산의 방향과 부호</dt>
+                <dd>
+                  <p>전류를 가정한 방향으로 표시하고 회로를 어느 방향으로 순회하는지 먼저 정한다. 저항에서의 전압 변화와 전원에서의 전압 상승을 기준에 맞게 적으면, 음의 전류가 나왔을 때 실제 전류가 가정한 방향의 반대임을 해석할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1648,6 +2551,27 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <p>시간에 따라 변하는 전기장과 자기장이 파동의 형태로 함께 전파되는 것을 살펴봤다. 진공에서 두 장과 전파 방향이 서로 수직이며, 파장과 진동수에 따라 전자기파의 스펙트럼을 구분했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>자기장 속 입자의 원궤도</dt>
+                <dd>
+                  <p>균일한 자기장과 나란한 속도 성분은 자기력을 받지 않고, 수직인 성분은 계속 방향이 바뀌어 원운동을 한다. 두 성분이 같이 있으면 자기장 방향으로 이동하면서 원을 그리는 나선 궤도가 나오며, 곡률은 전하와 운동량에 따라 달라진다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><msub><mi>v</mi><mo>⊥</mo></msub></mrow><mrow><mi mathvariant="normal">∣</mi><mi>q</mi><mi mathvariant="normal">∣</mi><mi>B</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r=\frac{m v_\perp}{|q|B}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>자기선속이 변하는 여러 방법</dt>
+                <dd>
+                  <p>자기장의 세기를 바꾸는 경우뿐 아니라 코일의 넓이나 자기장과 이루는 각을 바꿔도 자기선속이 달라진다. 방향을 판단할 때는 코일을 통과하는 원래 선속이 증가하는지 감소하는지 구분하고, 그 변화를 방해하는 유도 자기장의 방향을 잡는다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전기장과 자기장의 에너지 전달</dt>
+                <dd>
+                  <p>전자기파는 전기장과 자기장에 에너지를 담고 진행 방향으로 옮긴다. 진공을 진행하는 평면파에서는 두 장의 크기가 일정한 비로 연결되므로, 한쪽 진폭으로 나머지 장의 최대값을 구할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1672,6 +2596,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi><mo separator="true">,</mo><mspace width="2em"/><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">E=hf,\qquad \lambda=\frac{h}{p}</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전반사와 굴절각의 한계</dt>
+                <dd>
+                  <p>빛이 굴절률이 높은 매질에서 낮은 매질로 갈 때는 입사각을 키우면 굴절각이 먼저 90도에 도달한다. 그보다 큰 각도에서는 진행하는 굴절광이 생길 수 없으므로, 경계에서 반사되는 조건이 굴절률의 비로 정해진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>시간 지연에서 고유시간의 선택</dt>
+                <dd>
+                  <p>두 사건이 한 관성계에서 같은 위치에서 일어나면 그 계의 시계 하나가 두 사건 사이의 고유시간을 잰다. 그 사건들을 다른 계에 옮겨 생각하면 위치와 시간 간격이 함께 달라지며, 시간 지연 식에 어떤 계의 시간 간격을 넣을지 먼저 정해야 한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>광자 에너지와 문턱 진동수</dt>
+                <dd>
+                  <p>광전효과에서는 전자가 물질 밖으로 나오기 위해 최소 에너지를 받아야 한다. 그 문턱을 넘은 뒤 남는 에너지가 최대 운동에너지로 나타나므로, 같은 물질에서 진동수와 운동에너지의 그래프를 그리면 기울기와 문턱을 각각 읽을 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -1718,6 +2660,21 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <p>확률을 구하려는 상황에 맞춰 시행 횟수를 세는 모형과 연속적인 크기를 다루는 모형을 골랐다. 각 분포의 매개변수가 어떤 의미인지 확인하고, 같은 자료라도 어떤 가정을 했는지에 따라 적용할 분포가 달라짐을 살펴봤다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>전확률과 베이즈 정리</dt>
+                <dd>
+                  <p>관측이 일어날 수 있는 여러 원인이 표본공간을 나누면, 원인별 확률과 그 원인 아래 관측 확률을 곱해 더할 수 있다. 관측 후 원인의 확률을 업데이트할 때는 그 곱을 전체 관측 확률로 나눠 정규화한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A_i\mid B)=\frac{P(B\mid A_i)P(A_i)}{\sum_jP(B\mid A_j)P(A_j)}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>밀도와 점확률의 차이</dt>
+                <dd>
+                  <p>이산형 확률변수는 특정 값에 양의 확률을 가질 수 있지만, 연속형에서는 한 점의 밀도와 그 점을 정확히 얻을 확률을 구분해야 한다. 연속형의 구간 확률은 밀도를 구간에 걸쳐 적분해 구하고, 누적분포함수의 차이로도 같은 값을 얻는다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1741,6 +2698,18 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>표본의 산포와 표본평균의 불확실성</dt>
+                <dd>
+                  <p>모집단의 표준편차는 개별 값이 얼마나 퍼져 있는지를 설명한다. 표본 크기가 정해졌을 때 추정치의 반복 변동을 설명하는 표준오차는 이와 다른 양이며, 독립 표본의 평균에서는 표본 크기가 네 배면 표준오차가 절반으로 줄어든다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>신뢰구간의 해석</dt>
+                <dd>
+                  <p>신뢰수준은 같은 추출과 계산 절차를 반복했을 때 만들어진 구간 중 모수를 포함하는 비율과 관련된다. 한 표본에서 나온 구간의 폭은 표준오차와 임계값의 영향을 모두 받으므로, 표본이 많아지거나 요구하는 신뢰수준이 바뀌면 폭도 달라진다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1756,6 +2725,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                 <dt>출구조사로 보는 비율 추정</dt>
                 <dd>
                   <p>출구조사에서 유권자의 선택을 이진 자료로 보고 집단별 지지 비율을 추정했다. 표본에서 구한 비율을 전체 유권자에 적용할 때 표본 수와 오차 범위를 함께 읽는 연습을 했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>단측·양측 검정의 기준</dt>
+                <dd>
+                  <p>대립가설이 한 방향의 차이를 주장하면 해당 방향 꼬리만, 두 방향의 차이를 모두 허용하면 양쪽 꼬리를 본다. 표본값을 관찰하기 전에 검정 목적에 맞춰 방향을 정해야 같은 유의수준이 일관된 판단 기준이 된다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>제1종 오류와 검정력</dt>
+                <dd>
+                  <p>실제로 귀무가설이 맞을 때 이를 기각하는 것이 제1종 오류이고, 실제 차이가 있을 때 그 차이를 찾아낼 확률은 검정력이다. 유의수준, 표본 크기, 실제 효과의 크기가 이 둘에 서로 다른 영향을 주므로 기각 여부만 보고 차이의 크기를 단정할 수 없다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>두 표본비율을 비교하는 방법</dt>
+                <dd>
+                  <p>출구조사처럼 응답이 두 가지로 나뉘는 자료에서는 응답 수를 집단별 표본 크기로 나누어 비율을 구한다. 두 집단에서 같은 차이가 관측되더라도 표본 크기가 다르면 표준오차가 달라지므로, 비율 차이와 그 불확실성을 함께 보아야 한다.</p>
                 </dd>
               </div>
             </dl>
@@ -1797,6 +2784,27 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>행으로 보는 방정식과 열로 보는 벡터</dt>
+                <dd>
+                  <p>연립방정식의 행마다 해가 만족해야 하는 조건 하나가 적혀 있다. 열 관점에서는 같은 문제를 행렬의 열벡터를 어떤 계수로 더해야 우변이 되는지 묻는 문제로 보며, 모든 우변에 해가 있는지는 열벡터들이 공역 전체를 생성하는지로 판단한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>자유변수와 해집합</dt>
+                <dd>
+                  <p>비동차 방정식에 해가 하나라도 있으면 그 해에 영공간의 아무 벡터나 더해도 우변은 그대로다. 따라서 해 하나를 알고 있다면 나머지 해는 모두 영공간만으로 표현할 수 있고, 자유변수 하나마다 독립인 방향 하나가 생긴다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">{</mo><mi mathvariant="bold">x</mi><mo>:</mo><mi>A</mi><mi mathvariant="bold">x</mi><mo>=</mo><mi mathvariant="bold">b</mi><mo stretchy="false">}</mo><mo>=</mo><msub><mi mathvariant="bold">x</mi><mi>p</mi></msub><mo>+</mo><mi>ker</mi><mo>⁡</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\{\mathbf x:A\mathbf x=\mathbf b\}=\mathbf x_p+\ker A</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>역행렬과 소거의 조건</dt>
+                <dd>
+                  <p>정사각행렬에 모든 열의 피벗이 있으면 자유변수가 없어 모든 우변에 해가 하나씩 존재한다. 첨가행렬의 왼쪽을 단위행렬로 소거하며 오른쪽에 같은 행 연산을 적용하면 역행렬을 얻고, 행 교환이 필요한 LU 분해에서는 순열행렬을 함께 쓴다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1824,6 +2832,39 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>랭크–널리티 정리와 네 기본 부분공간</dt>
+                <dd>
+                  <p>실수 행렬의 열공간과 왼쪽 영공간은 공역에 있고, 행공간과 영공간은 정의역에 있다. 같은 공간에 있는 두 부분공간은 서로의 직교 여공간이며, 피벗 수를 알면 열공간·행공간의 차원과 두 영공간의 차원을 함께 구할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>dim</mi><mo>⁡</mo><mi>ker</mi><mo>⁡</mo><mi>A</mi><mo>=</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo separator="true">,</mo><mspace width="1em"/><mi>dim</mi><mo>⁡</mo><mi>ker</mi><mo>⁡</mo><msup><mi>A</mi><mi mathvariant="sans-serif">T</mi></msup><mo>=</mo><mi>m</mi><mo>−</mo><mi>r</mi><mo separator="true">,</mo><mspace width="2em"/><mi>r</mi><mo>=</mo><mi mathvariant="normal">rank</mi><mo>⁡</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">\dim\ker A=n-r,\quad \dim\ker A^{\mathsf T}=m-r,\qquad r=\operatorname{rank} A</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>예제 · 같은 열을 가진 행렬의 네 공간</dt>
+                <dd>
+                  <p>아래 행렬의 두 열은 같으므로 열공간은 (1, 2) 방향의 직선이고, 그에 수직인 왼쪽 영공간은 (−2, 1) 방향이다. 두 행은 (1, 1)의 배수로 이루어져 행공간은 그 방향의 직선이다. 따라서 영공간은 두 입력 성분의 합이 0이 되는 (1, −1) 방향이다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\begin{pmatrix}1&amp;1\\2&amp;2\end{pmatrix}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>기저변환과 행렬의 닮음</dt>
+                <dd>
+                  <p>기저를 바꾸면 좌표와 행렬의 수치는 달라져도 벡터에 대한 선형변환 자체는 같다. 새 기저벡터를 원래 좌표로 모은 행렬을 사용하면 좌표를 되돌리는 일과 변환을 적용하는 일을 차례로 써서 닮음 관계를 얻을 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">[</mo><mi>T</mi><msub><mo stretchy="false">]</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">[</mo><mi>T</mi><msub><mo stretchy="false">]</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>P</mi></mrow><annotation encoding="application/x-tex">[T]_{\mathrm{new}}=P^{-1}[T]_{\mathrm{old}}P</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>고유공간의 차원과 대각화 가능성</dt>
+                <dd>
+                  <p>특성다항식에서 고유값이 반복된다고 그 개수만큼 독립인 고유벡터가 보장되지는 않는다. 중복도가 큰 고유값에서는 실제 고유공간의 차원을 따로 구해야 하며, 전체 고유벡터가 기저를 만들 때에만 반복 적용을 대각행렬의 거듭제곱으로 줄일 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1844,10 +2885,76 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>직교사영과 잔차</dt>
+                <dd>
+                  <p>열이 정규직교인 행렬의 전치행렬을 벡터에 곱하면 각 기저 방향으로 들어간 크기가 나온다. 그 계수로 벡터를 다시 만들어 뺀 잔차는 부분공간 전체와 수직이므로, 그 투영점이 가장 가까운 점이 된다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mi>Q</mi><msup><mi>Q</mi><mi mathvariant="sans-serif">T</mi></msup><mo separator="true">,</mo><mspace width="2em"/><msup><mi>Q</mi><mi mathvariant="sans-serif">T</mi></msup><mo stretchy="false">(</mo><mi mathvariant="bold">b</mi><mo>−</mo><mi>P</mi><mi mathvariant="bold">b</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P=QQ^{\mathsf T},\qquad Q^{\mathsf T}(\mathbf b-P\mathbf b)=0</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>최소제곱에서 QR을 쓰는 이유</dt>
+                <dd>
+                  <p>정규방정식은 잔차와 각 열벡터의 내적을 0으로 만드는 조건이다. 열들이 독립이면 QR 분해로 삼각연립방정식을 풀어 최소제곱해를 구할 수 있다. 정규방정식의 계수행렬은 2-노름 조건수가 원래 행렬의 조건수의 제곱이므로, 열들이 거의 종속일 때 QR을 쓰면 오차 증폭을 줄일 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi>Q</mi><mi>R</mi><mo separator="true">,</mo><mspace width="2em"/><mi>R</mi><mover accent="true"><mi mathvariant="bold">x</mi><mo stretchy="true">^</mo></mover><mo>=</mo><msup><mi>Q</mi><mi mathvariant="sans-serif">T</mi></msup><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">A=QR,\qquad R\widehat{\mathbf x}=Q^{\mathsf T}\mathbf b</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>복소 내적과 에르미트 행렬</dt>
+                <dd>
+                  <p>복소공간의 길이가 실수이자 음이 아니려면 내적에 한쪽 성분의 켤레가 들어가야 한다. 이에 맞춰 전치 대신 켤레전치를 사용하고, 켤레전치가 자기 자신인 에르미트 행렬은 실수 고유값과 정규직교 고유기저를 갖는다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><msup><mi>u</mi><mo>†</mo></msup><mi>v</mi><mo separator="true">,</mo><mspace width="2em"/><mi>A</mi><mo>=</mo><msup><mi>A</mi><mo>†</mo></msup></mrow><annotation encoding="application/x-tex">\langle u,v\rangle=u^\dagger v,\qquad A=A^\dagger</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>양의 정부호와 이차형식</dt>
+                <dd>
+                  <p>실대칭행렬을 직교대각화하면 이차형식의 교차항이 없어지고 새 좌표의 제곱에 고유값이 각각 곱해진다. 따라서 모든 고유값이 양수면 영벡터 이외의 입력에서 이차형식의 값이 양수가 되고, 고유값 부호가 섞이면 입력 방향에 따라 부호가 달라진다.</p>
+                </dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>특잇값 분해와 저랭크 근사</h3>
+            <dl class="course-keywords">
+              <div class="course-keyword">
+                <dt>고유값 분해에서 특잇값 분해로</dt>
+                <dd>
+                  <p>고유값 분해는 대각화할 수 있는 정사각행렬의 고유벡터를 기저로 삼는다. 직사각행렬에도 적용되는 특잇값 분해는 입력과 출력 공간에서 각각 정규직교기저를 골라, 변환이 각 입력 방향을 어느 출력 방향으로 보내고 길이를 몇 배로 바꾸는지 보여준다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="sans-serif">T</mi></msup><mo separator="true">,</mo><mspace width="2em"/><mi>A</mi><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><msub><mi>σ</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">A=U\Sigma V^{\mathsf T},\qquad Av_i=\sigma_i u_i</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>특잇벡터와 기본 부분공간</dt>
+                <dd>
+                  <p>양의 특잇값을 가진 오른쪽 특잇벡터들은 행공간을, 짝이 되는 왼쪽 특잇벡터들은 열공간을 생성한다. 0으로 사라지는 입력 방향과 열공간에 수직인 출력 방향을 나머지 정규직교 벡터로 채우면 네 기본 부분공간을 한 번에 볼 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>가장 큰 특잇값만 남기는 근사</dt>
+                <dd>
+                  <p>행렬은 특잇값과 왼쪽·오른쪽 특잇벡터의 외적으로 이뤄진 랭크 1 행렬들의 합으로 쓸 수 있다. 큰 특잇값부터 일부만 보존하면 입력을 가장 많이 변화시키는 방향을 유지하면서 작은 성분을 줄이며, 명암을 행렬로 표현한 이미지의 근사에도 이 구조를 사용한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>σ</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><msubsup><mi>v</mi><mi>i</mi><mi mathvariant="sans-serif">T</mi></msubsup></mrow><annotation encoding="application/x-tex">A_k=\sum_{i=1}^{k}\sigma_i u_i v_i^{\mathsf T}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
         </ul>
       </div>
+      <p class="note-source">
+        <a href="https://www.pearson.com/en-gb/subject-catalog/p/Lay-Linear-Algebra-and-Its-Applications-Global-Edition-6th-Edition/P200000004712">Lay, Lay &amp; McDonald · Linear Algebra and Its Applications</a>
+        <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/">Strang · Introduction to Linear Algebra / MIT 18.06</a>
+      </p>
     </article>
 
     <article class="study-note" id="course-general-physics-1" hidden>
@@ -1897,6 +3004,33 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>위치·속도·가속도 그래프</dt>
+                <dd>
+                  <p>위치 그래프의 접선 기울기가 순간 속도이고, 속도 그래프의 기울기가 순간 가속도다. 속도 그래프를 시간에 따라 적분하면 부호를 포함한 변위를 얻으므로, 왕복 운동에서 이동한 전체 거리와 출발점으로부터의 변위를 따로 계산할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>포물선 운동의 최고점과 비행 시간</dt>
+                <dd>
+                  <p>공기 저항을 무시하면 최고점에서 수직 속도만 0이 되고 수평 속도는 일정하다. 같은 높이에서 출발해 같은 높이로 돌아오는 문제에서는 상승과 하강 시간이 같으며, 그 시간과 수평 속도를 곱해 도달 거리를 구할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>자유물체도와 축의 선택</dt>
+                <dd>
+                  <p>자유물체도에서는 분석할 물체 하나를 정해 그 물체에 작용하는 힘만 그린다. 경사면이 있는 문제는 면에 평행한 축과 수직인 축을 잡으면 중력을 분해한 뒤 수직 반력을 구하고, 경사 방향의 알짜힘을 따로 계산할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>정지 마찰이 결정되는 범위</dt>
+                <dd>
+                  <p>정지 마찰력은 미끄러짐을 막는 데 필요한 크기로 바뀌며, 그 값에는 수직 반력에 비례하는 상한이 있다. 필요한 힘이 상한을 넘으면 정지 상태를 유지할 수 없으므로, 운동 방정식에서 마찰력의 종류와 크기를 다시 정한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>f</mi><mi>s</mi></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><msub><mi>μ</mi><mi>s</mi></msub><mi>N</mi><mo separator="true">,</mo><mspace width="2em"/><mi mathvariant="normal">∣</mi><msub><mi>f</mi><mi>k</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><msub><mi>μ</mi><mi>k</mi></msub><mi>N</mi></mrow><annotation encoding="application/x-tex">|f_s|\leq\mu_s N,\qquad |f_k|=\mu_k N</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -1928,6 +3062,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub><msub><mover><mi>r</mi><mo stretchy="true">&#x02192;</mo></mover><mi>i</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\vec r_{\mathrm{cm}}=\frac{\sum_i m_i\vec r_i}{\sum_i m_i}</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>위치에 따라 달라지는 힘의 일</dt>
+                <dd>
+                  <p>힘이 일정한 방향과 크기를 가지면 힘의 이동 방향 성분에 변위를 곱할 수 있다. 위치에 따라 힘이 바뀌면 작은 구간에서 한 일을 더해야 하고, 용수철에서는 힘이 변위에 비례하므로 퍼텐셜 에너지가 변위의 제곱으로 나타난다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>용수철의 에너지와 최대 속력</dt>
+                <dd>
+                  <p>마찰이 없는 수평 용수철에서 물체를 당긴 뒤 놓으면, 변위가 큰 끝점에서는 에너지가 주로 탄성 퍼텐셜 형태다. 평형점을 통과할 때 퍼텐셜이 가장 작아지고 운동에너지가 커지므로 전체 에너지로 최대 속력을 구할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>충돌의 외부 충격량과 손실</dt>
+                <dd>
+                  <p>충돌 시간 동안 계에 작용한 외부 충격량이 작으면, 각 물체의 운동량이 크게 바뀌어도 두 물체의 합은 거의 일정하다. 충돌 뒤 두 물체가 붙는 경우에도 운동량 보존을 쓸 수 있으며, 운동에너지의 차이는 변형이나 열 같은 다른 형태로 이동한 에너지에 해당한다.</p>
                 </dd>
               </div>
             </dl>
@@ -1972,6 +3124,33 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>관성모멘트가 회전축에 의존하는 이유</dt>
+                <dd>
+                  <p>같은 물체라도 축에서 멀리 떨어진 질량이 많을수록 관성모멘트가 커진다. 질량중심을 지나는 축과 평행한 다른 축을 비교할 때는 두 축의 거리와 질량을 이용해 관성모멘트를 계산할 수 있다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>+</mo><mi>M</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I=I_{\mathrm{cm}}+Md^2</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>토크의 팔 길이와 방향</dt>
+                <dd>
+                  <p>힘의 크기가 같아도 작용선이 회전축에서 멀리 지나갈수록 회전시키는 효과가 크다. 힘이 작용하는 점과 기준축을 표시하고, 위치벡터와 힘 사이의 각을 포함해 크기와 회전 방향의 부호를 정한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>구름 운동의 에너지 분배</dt>
+                <dd>
+                  <p>미끄러짐 없이 구르는 물체는 질량중심이 움직이는 에너지와 자체 회전에 의한 에너지를 함께 갖는다. 같은 높이에서 내려오더라도 관성모멘트가 큰 물체는 회전 쪽에 에너지를 더 많이 쓰므로, 평행이동 속력을 비교하려면 질량 분포도 알아야 한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>궤도 에너지와 탈출속력</dt>
+                <dd>
+                  <p>만유인력 퍼텐셜을 무한대에서 0으로 잡으면 속력이 충분히 작을 때는 전체 에너지가 음수로 남아 멀리 벗어날 수 없다. 무한대에서 속력이 0에 가까워지는 한계 궤도의 에너지를 0으로 두면 출발 반지름에서 필요한 탈출속력을 구할 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2014,6 +3193,27 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>단순 조화 운동의 초기조건</dt>
+                <dd>
+                  <p>단순 조화 운동의 진동수는 질량과 복원력 계수로 정해진다. 시작 위치와 시작 속력은 진폭과 위상을 정하므로, 같은 계라도 어디에서 어떤 속력으로 놓느냐에 따라 위치 그래프가 달라진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>파동 경계에서의 반사</dt>
+                <dd>
+                  <p>줄을 고정한 경계에서는 끝점의 변위가 항상 0이어야 하므로 반사파가 입사파와 반대 위상으로 돌아온다. 자유롭게 움직일 수 있는 끝에서는 다른 경계조건이 적용되며, 이런 조건의 차이가 정상파의 마디와 배 위치를 정한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>줄 길이와 허용되는 정상파</dt>
+                <dd>
+                  <p>양 끝이 고정된 줄에서 두 끝은 모두 마디여야 하므로, 줄 길이에 반파장의 정수 배가 들어갈 때만 정상 모드가 생긴다. 장력이 일정할 때 줄을 짧게 하면 같은 모드의 파장도 짧아지고 진동수는 높아진다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><mi>n</mi><mfrac><msub><mi>λ</mi><mi>n</mi></msub><mn>2</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mi>v</mi></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">L=n\frac{\lambda_n}{2},\qquad f_n=\frac{nv}{2L}</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2044,6 +3244,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>&#x003C1;</mi><msup><mi>v</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x003C1;</mi><mi>g</mi><mi>h</mi><mo>&#x0003D;</mo><mtext>constant</mtext></mrow><annotation encoding="application/x-tex">p+\tfrac12\rho v^2+\rho gh=\text{constant}</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>압력과 수심</dt>
+                <dd>
+                  <p>정지한 유체에서는 깊은 위치로 내려갈수록 그 위에 있는 유체가 더 큰 압력을 가한다. 연결된 같은 유체의 동일한 깊이에서는 압력이 같고, 외부 압력의 변화는 유체 전체에 전달되므로 유압 장치의 힘 관계도 같은 원리에서 출발한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>뜨는 물체가 잠기는 비율</dt>
+                <dd>
+                  <p>떠 있는 물체는 무게와 부력이 균형을 이루므로, 물체의 부피 전체가 아니라 잠겨 밀어낸 부분의 부피를 사용한다. 밀도가 균일한 물체에서는 평균 밀도와 유체 밀도의 비를 통해 물 위에 얼마나 남을지 계산할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>유속과 압력 변화의 조건</dt>
+                <dd>
+                  <p>비압축성 유체가 일정하게 흐르면 좁은 단면에서 속력이 커져야 같은 양이 지나간다. 높이 변화가 없고 손실을 무시할 수 있는 같은 유선을 비교하면, 속력이 큰 곳에서 정압이 더 낮아지는 관계를 베르누이 방정식으로 해석한다.</p>
                 </dd>
               </div>
             </dl>
@@ -2077,6 +3295,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>&#x003B7;</mi><mrow><mi mathvariant="normal">C</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">C</mi></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">H</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\eta_{\mathrm C}=1-\frac{T_{\mathrm C}}{T_{\mathrm H}}</annotation></semantics></math>
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>&#x00394;</mi><mi>S</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mrow><mi>&#x003B4;</mi><msub><mi>Q</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta S=\int_1^2\frac{\delta Q_{\mathrm{rev}}}{T}</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>열량계에서 뜨거운 물체와 물의 균형</dt>
+                <dd>
+                  <p>외부와 열교환이 작다면 뜨거운 물체가 잃은 열과 물 및 열량계가 얻은 열의 크기가 같다. 열평형 온도를 같은 미지수로 놓고 각 부분의 질량과 비열을 쓰면 최종 온도를 계산하거나 물체의 비열을 역으로 구할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>정적·정압 비열을 구분하는 이유</dt>
+                <dd>
+                  <p>부피가 고정된 기체는 팽창에 일을 하지 않으므로 공급한 열이 내부에너지 변화로 들어간다. 압력을 유지하며 온도를 올릴 때는 부피가 커져 외부에도 일을 하므로, 같은 온도 상승에 필요한 열이 더 크다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>자유팽창과 엔트로피</dt>
+                <dd>
+                  <p>절연된 용기에서 이상기체가 진공으로 자유팽창하면 외부에 한 일과 받은 열이 모두 0이어서 내부에너지는 변하지 않는다. 하지만 접근 가능한 부피가 늘어 엔트로피는 증가하며, 엔트로피 변화는 같은 두 상태를 잇는 가역 경로를 이용해 계산할 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -2130,6 +3366,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>행렬곱이 나타내는 연산 순서</dt>
+                <dd>
+                  <p>열벡터에 두 행렬을 곱할 때 오른쪽 행렬이 먼저 작용한다. 곱의 순서를 바꾸면 공간을 늘리거나 회전시키는 순서도 달라지므로, 각각은 적용할 수 있어도 결과가 같다고 볼 수 없다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>생성과 부분공간 닫힘</dt>
+                <dd>
+                  <p>벡터들의 생성공간은 선택한 벡터들에 가능한 계수를 모두 붙여 더한 집합이다. 두 선형결합을 더하거나 한 결합에 스칼라를 곱해도 같은 벡터들로 표현되므로, 생성공간은 덧셈과 스칼라곱에 대해 닫혀 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>기저와 좌표의 유일성</dt>
+                <dd>
+                  <p>기저는 공간을 모두 생성하면서 중복인 방향이 없는 집합이다. 하나의 벡터를 두 가지 서로 다른 계수로 표현할 수 있다고 가정해 차를 취하면 독립성에 위배되므로, 기저를 고르면 그 벡터의 좌표가 하나로 정해진다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2175,6 +3429,33 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>기저벡터의 상을 행렬에 넣기</dt>
+                <dd>
+                  <p>선형변환의 행렬은 기저벡터마다 변환이 보낸 위치를 열로 모은 것이다. 입력 벡터가 각 기저벡터의 어떤 선형결합인지 알면, 같은 계수로 각 열을 더해 입력 전체의 상을 구할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>그람–슈미트에서 성분을 제거하는 순서</dt>
+                <dd>
+                  <p>새 벡터에서 이미 구한 정규직교 벡터들 방향의 성분을 하나씩 계산해 뺀다. 남은 벡터가 0에 가까운 경우에는 원래 벡터가 앞선 벡터들에 의존한다는 뜻이며, 0이 아니면 길이로 나누어 새로운 정규직교 벡터를 만들 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>고유기저에서의 연산</dt>
+                <dd>
+                  <p>입력 상태를 고유벡터의 선형결합으로 나타내면 연산자는 각 성분의 계수에 대응하는 고유값을 곱하는 방식으로 작용한다. 이 표현을 쓰면 행렬의 거듭제곱이나 관측량의 가능한 측정값을 같은 기저에서 읽을 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>유니터리 연산과 내적 보존</dt>
+                <dd>
+                  <p>유니터리 행렬의 켤레전치는 역행렬이므로, 두 벡터에 같은 연산을 적용한 뒤 내적을 취하면 원래 내적과 같다. 따라서 상태의 정규화가 유지되며, 연산 전 직교했던 두 상태도 연산 뒤에 직교한다.</p>
+                  <div class="note-equations">
+                    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><mi>U</mi><mi>ψ</mi><mo>∣</mo><mi>U</mi><mi>ϕ</mi><mo stretchy="false">⟩</mo><mo>=</mo><mo stretchy="false">⟨</mo><mi>ψ</mi><mi mathvariant="normal">∣</mi><msup><mi>U</mi><mo>†</mo></msup><mi>U</mi><mi mathvariant="normal">∣</mi><mi>ϕ</mi><mo stretchy="false">⟩</mo><mo>=</mo><mo stretchy="false">⟨</mo><mi>ψ</mi><mo>∣</mo><mi>ϕ</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle U\psi\mid U\phi\rangle=\langle\psi\vert U^\dagger U\vert\phi\rangle=\langle\psi\mid\phi\rangle</annotation></semantics></math>
+                  </div>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2217,6 +3498,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   </div>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>연속 스핀 측정과 기저 바꾸기</dt>
+                <dd>
+                  <p>같은 축에서 상태를 준비하고 다시 측정하면 처음 준비한 결과를 얻는다. 중간에 다른 축으로 측정하면 그 축의 고유상태로 준비된 것처럼 이후 결과를 계산해야 하므로, 마지막에 처음 축으로 돌아왔을 때도 확률이 달라진다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>정규화와 측정 진폭</dt>
+                <dd>
+                  <p>상태벡터의 각 좌표는 정한 기저에 대한 복소 진폭이다. 관측 확률은 내적에서 얻은 진폭의 절댓값 제곱이며, 완전한 정규직교 기저라면 이 확률들을 모두 더했을 때 상태벡터의 길이 제곱인 1이 된다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>전역위상과 상대위상의 효과</dt>
+                <dd>
+                  <p>두 성분 모두에 같은 복소 위상을 곱해도 어느 기저에서든 진폭의 절댓값은 유지된다. 한 성분의 부호나 위상만 바꾸면 계산 기저의 확률이 같더라도 다른 기저에서 성분들이 더해지는 방식이 달라져, 결과 분포에서 차이를 볼 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2238,6 +3537,18 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <div class="note-equations">
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>same&#x000A0;basis</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P(\text{same basis})=\tfrac12</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>같은 기저와 다른 기저의 측정값</dt>
+                <dd>
+                  <p>BB84에서 송신자와 수신자가 같은 편광 기저를 골랐다면 이상적인 경우 송신자의 비트와 같은 값을 얻는다. 다른 기저를 고르면 두 결과가 각각 절반의 확률로 나와 비트의 대응을 확인할 수 없으므로, 공개적으로 기저만 비교해 사용할 위치를 고른다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>표본 공개와 도청에 따른 오류</dt>
+                <dd>
+                  <p>골라 둔 비트 중 일부만 서로 비교하면 남은 후보 비트를 직접 공개하지 않고도 오류율을 추정할 수 있다. 도청자가 중간에서 기저를 잘못 골라 측정하면 광자 상태를 바꾸고, 그중 송수신 기저가 같은 위치에도 오류가 나타날 수 있다.</p>
                 </dd>
               </div>
             </dl>
@@ -2268,6 +3579,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mn>9</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P_{\mathrm{local}}(\mathrm{agree})\ge\tfrac59</annotation></semantics></math>
                     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">Q</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>&#x000B7;</mo><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P_{\mathrm{QM}}(\mathrm{agree})=\tfrac13\cdot1+\tfrac23\cdot\tfrac14=\tfrac12</annotation></semantics></math>
                   </div>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>텐서곱 기저의 순서</dt>
+                <dd>
+                  <p>두 큐비트의 상태공간은 각 기저벡터 쌍을 텐서곱해 만든 네 개의 기저를 갖는다. 계산할 때 어느 큐비트가 첫 자리인지 정해 두면 같은 계수를 가진 벡터처럼 보여도 어느 라인에 어떤 연산이 작용하는지 구분할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>벨 상태에서 전체 상관과 개별 측정</dt>
+                <dd>
+                  <p>벨 상태의 두 큐비트를 같은 계산 기저로 읽으면 결과 조합에 강한 상관이 나타난다. 그러나 한쪽의 결과만 보면 두 값이 모두 가능하므로, 함께 얻은 데이터의 상관과 한쪽에서 볼 수 있는 확률을 별도로 계산해야 한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>벨 부등식이 비교하는 대상</dt>
+                <dd>
+                  <p>여러 측정 기저 쌍을 바꿔 가며 일치율이나 상관값을 측정하면, 값을 미리 가진 국소 모형이 허용하는 범위와 비교할 수 있다. 양자 얽힘에서 예측하는 상관은 일부 설정에서 이 범위를 벗어나므로, 한 기저의 결과가 일치한다는 관찰만으로는 얻을 수 없는 정보를 준다.</p>
                 </dd>
               </div>
             </dl>
@@ -2306,6 +3635,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <p>접선으로 가까운 함수값을 근사하고, 평균값정리를 통해 미분값과 구간 전체의 변화량을 연결했다. 증가·감소와 오목성을 판별해 그래프를 그리고, 제약조건을 식으로 써서 최댓값과 최솟값을 구했다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>극한과 함수값을 따로 확인하기</dt>
+                <dd>
+                  <p>그래프에 구멍이 있어도 양쪽에서 접근할 때 같은 값이 나오면 극한을 정할 수 있다. 연속성은 그 점의 함수값까지 극한과 같아야 하므로, 조각함수 문제에서는 왼쪽 식·오른쪽 식·해당 점의 값을 따로 확인한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>음함수 미분에서 연쇄법칙</dt>
+                <dd>
+                  <p>두 변수가 하나의 관계식에 섞여 있으면 y를 x에 의존하는 함수로 생각해 양변을 미분한다. y가 들어 있는 항을 미분할 때 y의 도함수가 함께 붙고, 식을 정리해 접선 기울기를 구할 수 있다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>최적화에서 정의역의 끝점</dt>
+                <dd>
+                  <p>도함수가 0이 되는 곳을 찾은 뒤에는 문제의 제약을 만족하는지 확인해야 한다. 닫힌 구간에서는 끝점에서도 최대·최소가 생길 수 있으므로, 구간 안의 임계점과 끝점에서 원래 함수값을 각각 비교한다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2332,6 +3679,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                   <p>두 곡선 사이의 넓이를 구할 때 구간마다 어느 함수가 위에 있는지 확인했다. 회전체의 부피는 단면 또는 원통껍질을 더해 구하고, 힘이 위치에 따라 변할 때는 힘을 이동 구간에서 적분해 일로 나타냈다.</p>
                 </dd>
               </div>
+              <div class="course-keyword">
+                <dt>미적분 기본정리의 두 방향</dt>
+                <dd>
+                  <p>변하는 상한까지의 누적량을 함수로 잡으면, 그 함수를 미분해 원래의 순간 변화율을 얻는다. 반대로 원시함수를 알면 상한과 하한의 함수값을 빼 전체 변화량을 계산하며, 두 과정이 서로 어떻게 연결되는지 구분한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>적분 기법을 고르는 순서</dt>
+                <dd>
+                  <p>함수 안쪽의 미분이 곱해져 있으면 치환을 시도할 수 있고, 곱 중 한 항을 미분할수록 단순해지면 부분적분을 고려할 수 있다. 유리함수에서는 분자의 차수가 높으면 먼저 나눗셈을 하고, 그 뒤 분모를 인수분해해 부분분수를 구성한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>단면법과 원통껍질법</dt>
+                <dd>
+                  <p>회전축에 수직으로 영역을 자르면 원판이나 와셔 형태의 단면이 된다. 축에 평행하게 자르면 원통껍질의 반지름과 높이를 사용하며, 같은 회전체라도 경계식이 어느 변수로 주어졌는지에 따라 더 간단한 적분을 고를 수 있다.</p>
+                </dd>
+              </div>
             </dl>
           </li>
           <li>
@@ -2356,6 +3721,24 @@ print(f"{root:.6f}")  # 0.739085</code></pre>
                 <dt>무한급수와 테일러 급수</dt>
                 <dd>
                   <p>수열의 극한과 급수의 부분합을 구분하고, 비교·적분·비율판정 등으로 수렴을 확인했다. 거듭제곱급수의 수렴반경과 양 끝점을 따로 검사하고, 테일러 급수로 함수를 다항식으로 근사했다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>극좌표 곡선에서 적분 구간</dt>
+                <dd>
+                  <p>하나의 극좌표 곡선은 서로 다른 각도에 같은 점이 대응할 수 있다. 꽃잎 모양의 곡선에서 한 조각의 넓이를 구할 때는 반지름이 0이 되는 각도를 찾아, 원하는 조각을 한 번만 따라가는 구간을 고른다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>거듭제곱급수의 양 끝점</dt>
+                <dd>
+                  <p>수렴반경은 중심에서 어느 거리까지 절대수렴하는지 알려준다. 경계의 두 점에서는 비율판정이 결론을 주지 않는 경우가 많으므로, 각 값을 원래 급수에 대입해 교대급수나 비교판정 등으로 따로 확인한다.</p>
+                </dd>
+              </div>
+              <div class="course-keyword">
+                <dt>테일러 다항식과 근사점</dt>
+                <dd>
+                  <p>근사할 점에서 함수값과 도함수들을 맞추도록 계수를 정하면, 그 점 주위에서 원함수와 가까운 다항식을 얻는다. 근사점에서 멀어질수록 오차가 달라질 수 있으므로 다항식의 차수와 사용할 구간을 함께 고려해야 한다.</p>
                 </dd>
               </div>
             </dl>
