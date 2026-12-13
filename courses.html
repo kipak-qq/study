@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>학부 수업 · 스터디 기록</title>
+  <title>Courses · Study Notes</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner wrap">
-      <a class="home-link" href="./index.html">스터디 기록</a>
-      <nav aria-label="상단 메뉴">
-        <a href="./index.html">홈</a>
-        <a href="./courses.html" aria-current="page">학부 수업</a>
-        <a href="./books.html">책 스터디</a>
-        <a href="./papers.html">논문 스터디</a>
+      <a class="home-link" href="./index.html">Study Notes</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./courses.html" aria-current="page">Courses</a>
+        <a href="./books.html">Books</a>
+        <a href="./papers.html">Papers</a>
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <section id="학부-수업" aria-labelledby="courses-heading">
-      <h1 id="courses-heading">학부 수업</h1>
+  <main class="wrap reading-width">
+    <section id="학부-수업" class="content-panel" aria-labelledby="courses-heading">
+      <h1 id="courses-heading">Courses</h1>
       <div class="accordions courses">
         <details id="2026년-2학기">
-          <summary>2026년 2학기</summary>
-          <ul>
+          <summary>Fall 2026</summary>
+          <ul lang="ko">
             <li><a href="./notes.html?entry=course-problem-solving-and-algorithms">문제해결과 알고리즘</a></li>
             <li><a href="./notes.html?entry=course-modern-physics">현대물리학</a></li>
             <li><a href="./notes.html?entry=course-mathematical-physics-2">수리물리학2</a></li>
@@ -34,8 +34,8 @@
           </ul>
         </details>
         <details id="2026년-1학기">
-          <summary>2026년 1학기</summary>
-          <ul>
+          <summary>Spring 2026</summary>
+          <ul lang="ko">
             <li><a href="./notes.html?entry=course-classical-physics">고전물리학</a></li>
             <li><a href="./notes.html?entry=course-computer-architecture">컴퓨터구조개론</a></li>
             <li><a href="./notes.html?entry=course-circuit-theory">회로이론</a></li>
@@ -44,8 +44,8 @@
           </ul>
         </details>
         <details id="2025년-2학기">
-          <summary>2025년 2학기</summary>
-          <ul>
+          <summary>Fall 2025</summary>
+          <ul lang="ko">
             <li><a href="./notes.html?entry=course-engineering-computer-programming">공학컴퓨터프로그래밍</a></li>
             <li><a href="./notes.html?entry=course-intro-quantum-information-engineering-2">양자정보공학입문2</a></li>
             <li><a href="./notes.html?entry=course-calculus-2">미분적분학2</a></li>
@@ -55,14 +55,14 @@
           </ul>
         </details>
         <details id="2025년-여름학기">
-          <summary>2025년 여름학기</summary>
-          <ul>
+          <summary>Summer 2025</summary>
+          <ul lang="ko">
             <li><a href="./notes.html?entry=course-linear-algebra">선형대수학</a></li>
           </ul>
         </details>
         <details id="2025년-1학기">
-          <summary>2025년 1학기</summary>
-          <ul>
+          <summary>Spring 2025</summary>
+          <ul lang="ko">
             <li><a href="./notes.html?entry=course-general-physics-1">일반물리학1</a></li>
             <li><a href="./notes.html?entry=course-intro-quantum-information-engineering-1">양자정보공학입문1</a></li>
             <li><a href="./notes.html?entry=course-calculus-1">미분적분학1</a></li>
@@ -74,8 +74,9 @@
   </main>
   <script>
     function openLinkedSemester() {
-      const semester = document.querySelector(".courses details:target");
-      if (semester) semester.open = true;
+      const semesterId = new URLSearchParams("semester=" + location.hash.slice(1)).get("semester");
+      const semester = document.getElementById(semesterId);
+      if (semester?.matches(".courses details")) semester.open = true;
     }
     openLinkedSemester();
     window.addEventListener("hashchange", openLinkedSemester);
