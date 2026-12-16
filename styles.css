@@ -77,33 +77,36 @@ pre {
 .header-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  width: auto;
-  margin-inline: max(1.5rem, calc((100% - 64rem) / 2))
-    max(1.5rem, calc((100% - 73rem) / 2));
   min-height: 4rem;
   align-items: center;
-  column-gap: 1.6rem;
+  column-gap: 1.8rem;
 }
 .home-link {
-  grid-column: 1;
-  grid-row: 1;
   justify-self: start;
   text-decoration: none;
 }
-.language-link {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: start;
+.language-switch {
+  display: flex;
+  align-items: center;
   justify-self: end;
-  padding-block: .35rem;
+  gap: .35rem;
   color: var(--muted);
-  font-size: .85rem;
-  line-height: 1.4;
+  font: .8rem/1.4 var(--heading-sans);
+  white-space: nowrap;
 }
-.language-link:hover { color: var(--text); }
+.language-switch a {
+  color: inherit;
+  padding-block: .5rem;
+  text-decoration: none;
+}
+.language-switch [aria-current="true"],
+.language-switch a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
 .header-inner > nav {
-  grid-column: 2;
-  grid-row: 1;
   justify-content: flex-end;
 }
 nav { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; }
@@ -292,19 +295,15 @@ math { font-family: "Latin Modern Math", "Cambria Math", math; }
   .wrap { width: calc(100% - 1.5rem); }
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto;
-    width: auto;
-    margin-inline: .75rem;
-    row-gap: .4rem;
-    column-gap: .75rem;
+    gap: .25rem 1rem;
     padding-block: .65rem;
   }
-  .language-link {
+  .language-switch {
     grid-column: 2;
-    align-self: center;
-    padding-block: .15rem;
+    grid-row: 1;
   }
   .header-inner > nav {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 2;
     justify-content: flex-start;
   }
