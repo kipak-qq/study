@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Notes</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="home-link" href="./index.html">Study Notes</a>
+      <a href="../index.html" lang="ko" hreflang="ko" class="language-link">한국어</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./courses.html">Courses</a>
+        <a href="./books.html">Books</a>
+        <a href="./papers.html">Papers</a>
+      </nav>
+    </div>
+  </header>
+  <main class="home wrap reading-width">
+    <section class="content-panel" aria-labelledby="intro-heading">
+      <h1 id="intro-heading">About</h1>
+      <p class="intro">I’m an undergraduate studying quantum information engineering. I’m interested in quantum technology, especially quantum computer architecture and quantum information theory. These course records are based on lecture notes provided in class and my own handwritten notes.</p>
+    </section>
+
+    <section id="소식" class="content-panel news" aria-labelledby="news-heading">
+      <h2 id="news-heading">Updates</h2>
+      <ul>
+        <li>
+          <time datetime="2026-12-12">Dec 12, 2026</time>
+          <p>Fall 2026 Course List</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const section = new URLSearchParams("section=" + location.hash.slice(1)).get("section");
+    const oldSections = {
+      "학부-수업": "./courses.html",
+      "책-스터디": "./books.html",
+      "논문-스터디": "./papers.html",
+    };
+    if (Object.hasOwn(oldSections, section)) {
+      location.replace(oldSections[section]);
+    } else if (/^20\d{2}년-(?:[12]|여름)학기$/.test(section)) {
+      location.replace("./courses.html" + location.hash);
+    }
+  </script>
+</body>
+</html>

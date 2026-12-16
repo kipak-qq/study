@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses · Study Notes</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="home-link" href="./index.html">Study Notes</a>
+      <a href="../courses.html" lang="ko" hreflang="ko" class="language-link">한국어</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./courses.html" aria-current="page">Courses</a>
+        <a href="./books.html">Books</a>
+        <a href="./papers.html">Papers</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap reading-width">
+    <section id="학부-수업" class="content-panel" aria-labelledby="courses-heading">
+      <h1 id="courses-heading">Courses</h1>
+      <div class="accordions courses">
+        <details id="2026년-2학기">
+          <summary>Fall 2026</summary>
+          <ul lang="en">
+            <li><a href="./notes.html?entry=course-problem-solving-and-algorithms">Problem Solving and Algorithms</a></li>
+            <li><a href="./notes.html?entry=course-modern-physics">Modern Physics</a></li>
+            <li><a href="./notes.html?entry=course-mathematical-physics-2">Mathematical Physics II</a></li>
+            <li><a href="./notes.html?entry=course-fundamental-design">Fundamentals of Engineering Design</a></li>
+            <li><a href="./notes.html?entry=course-basic-circuits-lab">Basic Circuits Laboratory</a></li>
+            <li><a href="./notes.html?entry=course-intro-quantum-information-theory">Introduction to Quantum Information II</a></li>
+          </ul>
+        </details>
+        <details id="2026년-1학기">
+          <summary>Spring 2026</summary>
+          <ul lang="en">
+            <li><a href="./notes.html?entry=course-classical-physics">Classical Physics</a></li>
+            <li><a href="./notes.html?entry=course-computer-architecture">Introduction to Computer Architecture</a></li>
+            <li><a href="./notes.html?entry=course-circuit-theory">Circuit Theory</a></li>
+            <li><a href="./notes.html?entry=course-engineering-mathematics-1">Engineering Mathematics I</a></li>
+            <li><a href="./notes.html?entry=course-discrete-mathematics">Discrete Mathematics</a></li>
+          </ul>
+        </details>
+        <details id="2025년-2학기">
+          <summary>Fall 2025</summary>
+          <ul lang="en">
+            <li><a href="./notes.html?entry=course-engineering-computer-programming">Computer Programming for Engineers</a></li>
+            <li><a href="./notes.html?entry=course-intro-quantum-information-engineering-2">Introduction to Quantum Information Engineering II</a></li>
+            <li><a href="./notes.html?entry=course-calculus-2">Calculus II</a></li>
+            <li><a href="./notes.html?entry=course-general-physics-2">General Physics II</a></li>
+            <li><a href="./notes.html?entry=course-general-physics-lab-2">General Physics Laboratory II</a></li>
+            <li><a href="./notes.html?entry=course-probability-and-statistics">Probability and Statistics</a></li>
+          </ul>
+        </details>
+        <details id="2025년-여름학기">
+          <summary>Summer 2025</summary>
+          <ul lang="en">
+            <li><a href="./notes.html?entry=course-linear-algebra">Linear Algebra</a></li>
+          </ul>
+        </details>
+        <details id="2025년-1학기">
+          <summary>Spring 2025</summary>
+          <ul lang="en">
+            <li><a href="./notes.html?entry=course-general-physics-1">General Physics I</a></li>
+            <li><a href="./notes.html?entry=course-intro-quantum-information-engineering-1">Introduction to Quantum Information Engineering I</a></li>
+            <li><a href="./notes.html?entry=course-calculus-1">Calculus I</a></li>
+            <li><a href="./notes.html?entry=course-general-physics-lab-1">General Physics Laboratory I</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script>
+    function openLinkedSemester() {
+      const semesterId = new URLSearchParams("semester=" + location.hash.slice(1)).get("semester");
+      const semester = document.getElementById(semesterId);
+      if (semester?.matches(".courses details")) semester.open = true;
+    }
+    openLinkedSemester();
+    window.addEventListener("hashchange", openLinkedSemester);
+  </script>
+</body>
+</html>
