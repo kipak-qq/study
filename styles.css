@@ -295,6 +295,7 @@ math { font-family: "Latin Modern Math", "Cambria Math", math; }
     width: auto;
     margin-inline: .75rem;
     row-gap: .4rem;
+    column-gap: .75rem;
     padding-block: .65rem;
   }
   .language-link {
@@ -303,7 +304,7 @@ math { font-family: "Latin Modern Math", "Cambria Math", math; }
     padding-block: .15rem;
   }
   .header-inner > nav {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
     justify-content: flex-start;
   }
