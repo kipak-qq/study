@@ -1,4 +1,5 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400&display=swap");
 
 @font-face {
   font-family: "IBM Plex Sans";
@@ -41,6 +42,7 @@
   --outline: #b5b5b5;
   --tint: #f2f2f2;
   --sans: "IBM Plex Sans", Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  --heading-sans: "IBM Plex Sans", "IBM Plex Sans KR", Pretendard, "Malgun Gothic", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -82,7 +84,6 @@ pre {
 .home-link {
   grid-row: 1 / span 2;
   justify-self: start;
-  font-weight: 700;
   text-decoration: none;
 }
 .language-link {
@@ -104,7 +105,6 @@ nav a {
   padding-block: .35rem;
   color: var(--muted);
   font-size: .9rem;
-  font-weight: 600;
   text-decoration: none;
 }
 nav a[aria-current="page"] {
@@ -125,10 +125,13 @@ main { padding-block: clamp(1.75rem, 5vw, 4rem) 4rem; }
   background: var(--surface);
 }
 h1, h2, h3, p { margin-block: 0; }
+h1, h2, h3, .home-link, nav a, .news p, summary, .course-keyword dt {
+  font-family: var(--heading-sans);
+  font-weight: 400;
+}
 h1 {
   margin-bottom: 1.5rem;
   font-size: clamp(2.05rem, 4.5vw, 3rem);
-  font-weight: 650;
   letter-spacing: -.045em;
   line-height: 1.2;
 }
@@ -137,7 +140,22 @@ h2 {
   font-size: 1.35rem;
   letter-spacing: -.025em;
 }
-.home h1 { margin-bottom: 1rem; }
+.home .content-panel:first-child {
+  --inset: clamp(1.1rem, 4vw, 2.5rem);
+  padding: 0 0 var(--inset);
+}
+.qubit {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 38vw, 18rem);
+  border-radius: calc(.4rem - 1px) calc(.4rem - 1px) 0 0;
+  background: #080808;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.qubit:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.home h1, .intro { margin-inline: var(--inset); }
+.home h1 { margin-block: calc(var(--inset) * .75) 1rem; }
 .intro { max-width: 39rem; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
 .news { margin-top: 1rem; }
 .news ul { margin: 0; padding: 0; list-style: none; }
@@ -155,7 +173,6 @@ h2 {
   font-size: .85rem;
   font-variant-numeric: tabular-nums;
 }
-.news p { font-weight: 600; }
 
 .accordions { border-bottom: 1px solid var(--rule); }
 details { border-top: 1px solid var(--rule); }
@@ -167,7 +184,6 @@ summary {
   padding: .75rem 1rem;
   color: var(--text);
   cursor: pointer;
-  font-weight: 650;
   list-style: none;
 }
 summary::-webkit-details-marker { display: none; }
@@ -219,7 +235,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .book-body { padding: 0 var(--book-padding) var(--book-padding); }
 .book h3, .paper h3 {
   font-size: 1rem;
-  font-weight: 650;
   line-height: 1.43;
   overflow-wrap: anywhere;
 }
@@ -241,7 +256,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .course-topics h3 { margin-bottom: .85rem; font-size: 1.13rem; }
 .course-keywords, .course-keyword dd { margin: 0; }
 .course-keyword + .course-keyword { margin-top: 1rem; }
-.course-keyword dt { font-weight: 700; }
 .course-keyword dd { margin-top: .25rem; word-break: keep-all; overflow-wrap: anywhere; }
 .course-keyword pre { margin: .7rem 0 0; font-size: .9rem; }
 .note-equations {
